@@ -3,6 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f15a24" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="KouyuZan" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" href="" />
+  <link id="appManifestLink" rel="manifest" href="" />
   <title>KouyuZan — Eastern UX × Western Minimal</title>
   <style>
     :root, [data-theme="warm"] {
@@ -1839,6 +1846,111 @@
       color: #1e242b;
     }
 
+  
+    /* === PWA INSTALL BUTTON & SAFARI / CHROME INSTALL MODAL === */
+    .soft-pill-btn.install-cta {
+      background: var(--amber);
+      color: #1e242b;
+      border: 1.5px solid var(--line);
+      font-weight: 800;
+      box-shadow: var(--hard-shadow-sm);
+    }
+
+    .soft-pill-btn.install-cta:hover {
+      background: var(--vermilion);
+      color: #ffffff;
+    }
+
+    .install-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(18, 21, 28, 0.68);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      animation: kineticOverlayIn 0.2s ease forwards;
+    }
+
+    .install-modal-backdrop.active {
+      display: flex;
+    }
+
+    .install-modal-card {
+      background: var(--surface);
+      color: var(--ink);
+      border: 2.5px solid var(--line);
+      border-radius: 22px;
+      padding: 24px;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: var(--hard-shadow);
+      animation: springPopIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .install-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .install-modal-header h3 {
+      font-size: 1.15rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .install-steps-box {
+      background: var(--canvas-bg);
+      border: 1.5px solid var(--line-soft);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+
+    .install-step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .step-num-badge {
+      background: var(--vermilion);
+      color: #ffffff;
+      border: 1.5px solid var(--line);
+      border-radius: 8px;
+      min-width: 24px;
+      height: 24px;
+      font-size: 0.75rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .install-note-banner {
+      background: var(--teal-soft);
+      border: 1.5px solid var(--line-soft);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
   </style>
 </head>
 <body>
@@ -1894,6 +2006,10 @@
         <button class="soft-pill-btn" onclick="testVoice()">
           <svg class="svg-icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
           Test Voice
+        </button>
+        <button id="installAppBtn" class="soft-pill-btn install-cta" onclick="handleInstallClick()">
+          <svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          Install App
         </button>
       </div>
     </header>
@@ -2202,7 +2318,24 @@
     </div><!-- /mainAppShell -->
   </div>
 
-  <div id="toast" class="toast"></div>
+    <div id="toast" class="toast"></div>
+
+  <!-- INSTALL APP GUIDE MODAL (Chrome & Safari) -->
+  <div id="installModal" class="install-modal-backdrop" onclick="if(event.target===this) closeInstallModal()">
+    <div class="install-modal-card">
+      <div class="install-modal-header">
+        <h3>
+          <svg class="svg-icon" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+          Install KouyuZan App
+        </h3>
+        <button class="icon-mini-btn" onclick="closeInstallModal()" title="Close">✕</button>
+      </div>
+      <div id="installModalBody"></div>
+      <div id="installDirectActionRow" style="display:none; justify-content:flex-end; gap:8px;">
+        <button class="btn-primary" onclick="triggerNativeInstallPrompt()">Install Now</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     const ICONS = {
@@ -3508,6 +3641,183 @@
       return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     }
 
+    
+    // === PWA INSTALL SUPPORT (CHROME & SAFARI) ===
+    let deferredInstallPrompt = null;
+
+    function setupPwaAssets() {
+      // Generate crisp SVG app icon (512x512)
+      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+        <rect width="512" height="512" rx="112" fill="#f15a24"/>
+        <rect x="28" y="28" width="456" height="456" rx="92" fill="none" stroke="#232830" stroke-width="16"/>
+        <rect x="108" y="96" width="296" height="84" rx="24" fill="#f4b41a" stroke="#232830" stroke-width="12"/>
+        <text x="256" y="152" font-family="sans-serif" font-size="44" font-weight="900" fill="#1e242b" text-anchor="middle">KouyuZan</text>
+        <text x="256" y="330" font-family="sans-serif" font-size="136" font-weight="900" fill="#ffffff" text-anchor="middle">口语赞</text>
+      </svg>`;
+
+      // Convert SVG to PNG data URL via Canvas so Safari iOS & Chrome accept it cleanly as home screen icon
+      const img = new Image();
+      const svgDataUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgIcon);
+      img.onload = () => {
+        try {
+          const canvas = document.createElement("canvas");
+          canvas.width = 512;
+          canvas.height = 512;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, 512, 512);
+          const pngDataUrl = canvas.toDataURL("image/png");
+
+          const appleLink = document.getElementById("appleTouchIcon");
+          if (appleLink) appleLink.href = pngDataUrl;
+
+          const startUrl = window.location.protocol.startsWith("http") ? window.location.href : "./kouyuzan.html";
+          const manifestObj = {
+            name: "KouyuZan — Spoken Mandarin & Chill Chat",
+            short_name: "KouyuZan",
+            description: "Spoken Mandarin with female voices, English & Malay audio meanings, tone guides & mic check.",
+            start_url: startUrl,
+            display: "standalone",
+            background_color: "#f6efe4",
+            theme_color: "#f15a24",
+            icons: [
+              { src: pngDataUrl, sizes: "192x192", type: "image/png", purpose: "any maskable" },
+              { src: pngDataUrl, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+            ]
+          };
+          const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+          const manifestUrl = URL.createObjectURL(manifestBlob);
+          const manifestLink = document.getElementById("appManifestLink");
+          if (manifestLink) manifestLink.href = manifestUrl;
+        } catch (e) {}
+      };
+      img.src = svgDataUrl;
+
+      // Register lightweight inline Service Worker when served over http/https (required by Chrome for native install prompt)
+      if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
+        const swCode = `
+          const CACHE_NAME = 'kouyuzan-cache-v1';
+          self.addEventListener('install', (e) => {
+            self.skipWaiting();
+          });
+          self.addEventListener('activate', (e) => {
+            e.waitUntil(clients.claim());
+          });
+          self.addEventListener('fetch', (e) => {
+            if (e.request.method !== 'GET') return;
+            e.respondWith(
+              fetch(e.request).then(res => {
+                const clone = res.clone();
+                caches.open(CACHE_NAME).then(cache => cache.put(e.request, clone));
+                return res;
+              }).catch(() => caches.match(e.request))
+            );
+          });
+        `;
+        const swBlob = new Blob([swCode], { type: "application/javascript" });
+        const swUrl = URL.createObjectURL(swBlob);
+        navigator.serviceWorker.register(swUrl).catch(() => {});
+      }
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById("installAppBtn");
+      if (btn) {
+        btn.innerHTML = `<svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Install App`;
+      }
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      closeInstallModal();
+      playUiSfx("chime");
+      showToast("KouyuZan installed successfully!");
+    });
+
+    function triggerNativeInstallPrompt() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      deferredInstallPrompt.userChoice.then(() => {
+        deferredInstallPrompt = null;
+        closeInstallModal();
+      });
+    }
+
+    function handleInstallClick() {
+      playUiSfx("pop");
+      if (deferredInstallPrompt) {
+        triggerNativeInstallPrompt();
+        return;
+      }
+
+      const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+      const modal = document.getElementById("installModal");
+      const body = document.getElementById("installModalBody");
+      const directRow = document.getElementById("installDirectActionRow");
+      directRow.style.display = "none";
+
+      if (isStandalone) {
+        body.innerHTML = `<div class="install-note-banner"><strong>Already Installed!</strong> You are currently running KouyuZan as an installed standalone app.</div>`;
+        modal.classList.add("active");
+        return;
+      }
+
+      const ua = navigator.userAgent;
+      const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      const isSafari = /^((?!chrome|android).)*safari/i.test(ua);
+      const isLocalFile = window.location.protocol === "file:";
+
+      let stepsHtml = "";
+      if (isIOS || isSafari) {
+        stepsHtml = `
+          <div class="install-steps-box">
+            <div class="install-step-item">
+              <span class="step-num-badge">1</span>
+              <div>In <strong>Safari</strong>, tap the <strong>Share</strong> icon (square with upward arrow) in the toolbar, or click <strong>File → Add to Dock</strong> on Mac Safari.</div>
+            </div>
+            <div class="install-step-item">
+              <span class="step-num-badge">2</span>
+              <div>Scroll down and tap <strong>Add to Home Screen</strong>.</div>
+            </div>
+            <div class="install-step-item">
+              <span class="step-num-badge">3</span>
+              <div>Tap <strong>Add</strong> at the top right—KouyuZan will appear on your home screen with its custom icon.</div>
+            </div>
+          </div>
+        `;
+      } else {
+        stepsHtml = `
+          <div class="install-steps-box">
+            <div class="install-step-item">
+              <span class="step-num-badge">1</span>
+              <div>In <strong>Chrome / Edge</strong>, click the <strong>Install icon</strong> in the right side of the address bar, or open the <strong>⋮ Menu</strong> at the top right.</div>
+            </div>
+            <div class="install-step-item">
+              <span class="step-num-badge">2</span>
+              <div>Select <strong>Install KouyuZan</strong> (or <strong>Cast, save, and share → Install page as app</strong> / <strong>Add to Home screen</strong> on Android).</div>
+            </div>
+            <div class="install-step-item">
+              <span class="step-num-badge">3</span>
+              <div>Confirm <strong>Install</strong> to launch KouyuZan in its own standalone app window.</div>
+            </div>
+          </div>
+        `;
+      }
+
+      const localNotice = isLocalFile
+        ? `<div class="install-note-banner"><strong>Tip for Local File (<code>file://</code>):</strong> Chrome &amp; Safari only show the automatic 1-click install prompt when opened via <code>http://localhost</code> or an HTTPS link (e.g. VS Code Live Server, GitHub Pages, or Netlify). On a local file, use Chrome's <strong>⋮ → Cast, save, and share → Create shortcut (Open as window)</strong>.</div>`
+        : "";
+
+      body.innerHTML = stepsHtml + localNotice;
+      modal.classList.add("active");
+    }
+
+    function closeInstallModal() {
+      const modal = document.getElementById("installModal");
+      if (modal) modal.classList.remove("active");
+    }
+
     // Initialize App
     loadState();
     initVoices();
@@ -3515,6 +3825,7 @@
     renderCards();
     updateStatsUI();
     runIntroTypewriter();
+    setupPwaAssets();
   </script>
 </body>
 </html>
