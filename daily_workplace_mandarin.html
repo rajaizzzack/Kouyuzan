@@ -1,77 +1,87 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="warm">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Daily Workplace Mandarin</title>
+  <title>KouyuZan — Eastern UX × Western Minimal</title>
   <style>
-    :root, [data-theme="dark"] {
-      --bg: #0b1120;
-      --surface: #151f32;
-      --surface-2: #1e293b;
-      --surface-hover: #263449;
-      --border: #2e3d54;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --primary: #38bdf8;
-      --primary-dark: #0284c7;
-      --primary-soft: rgba(56, 189, 248, 0.14);
-      --accent: #f59e0b;
-      --success: #10b981;
-      --success-soft: rgba(16, 185, 129, 0.15);
-      --danger: #ef4444;
-      --danger-soft: rgba(239, 68, 68, 0.15);
-      --shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
-      --tone1: #38bdf8;
-      --tone2: #10b981;
-      --tone3: #f59e0b;
-      --tone4: #f43f5e;
+    :root, [data-theme="warm"] {
+      --canvas-bg: #f6efe4;
+      --surface: #fbf7f0;
+      --surface-alt: #efe7d8;
+      --ink: #1e242b;
+      --muted: #5c6470;
+      --line: #232830;
+      --line-soft: #d7cec0;
+      --vermilion: #f15a24;
+      --vermilion-dark: #c94414;
+      --amber: #f4b41a;
+      --amber-soft: #fdebb6;
+      --teal: #1d7a8c;
+      --teal-soft: #d8eef2;
+      --slate-pill: #2a333d;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --danger: #be123c;
+      --danger-soft: #ffe4e6;
+      --hard-shadow: 4px 4px 0px #232830;
+      --hard-shadow-sm: 2.5px 2.5px 0px #232830;
+      --soft-shadow: 0 8px 24px rgba(30, 36, 43, 0.06);
+      --tone1: #1d7a8c;
+      --tone2: #15803d;
+      --tone3: #b45309;
+      --tone4: #c94414;
     }
 
-    [data-theme="light"] {
-      --bg: #f4f6f9;
-      --surface: #ffffff;
-      --surface-2: #f1f5f9;
-      --surface-hover: #e2e8f0;
-      --border: #cbd5e1;
-      --text: #0f172a;
-      --muted: #475569;
-      --primary: #0284c7;
-      --primary-dark: #0369a1;
-      --primary-soft: rgba(2, 132, 199, 0.12);
-      --accent: #d97706;
-      --success: #059669;
-      --success-soft: rgba(5, 150, 105, 0.12);
-      --danger: #dc2626;
-      --danger-soft: rgba(220, 38, 38, 0.12);
-      --shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
-      --tone1: #0284c7;
-      --tone2: #059669;
-      --tone3: #d97706;
-      --tone4: #e11d48;
+    [data-theme="dark"] {
+      --canvas-bg: #12151c;
+      --surface: #1a1f29;
+      --surface-alt: #222936;
+      --ink: #f5f2eb;
+      --muted: #9aa3b2;
+      --line: #343d4e;
+      --line-soft: #293140;
+      --vermilion: #f4622d;
+      --vermilion-dark: #d94b18;
+      --amber: #f5bd2c;
+      --amber-soft: rgba(245, 189, 44, 0.16);
+      --teal: #2ea3b8;
+      --teal-soft: rgba(46, 163, 184, 0.16);
+      --slate-pill: #e8edf2;
+      --success: #34d399;
+      --success-soft: rgba(52, 211, 153, 0.16);
+      --danger: #fb7185;
+      --danger-soft: rgba(251, 113, 133, 0.16);
+      --hard-shadow: 4px 4px 0px #090b0f;
+      --hard-shadow-sm: 2.5px 2.5px 0px #090b0f;
+      --soft-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      --tone1: #38bdf8;
+      --tone2: #34d399;
+      --tone3: #fbbf24;
+      --tone4: #fb7185;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     body {
-      background-color: var(--bg);
-      color: var(--text);
+      background-color: var(--canvas-bg);
+      color: var(--ink);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 22px 16px 70px;
+      padding: 24px 18px 84px;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .app-container {
       width: 100%;
-      max-width: 1060px;
+      max-width: 1120px;
     }
 
     .svg-icon {
@@ -82,7 +92,7 @@
       flex-shrink: 0;
       stroke: currentColor;
       fill: none;
-      stroke-width: 2;
+      stroke-width: 2.2;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
@@ -99,103 +109,104 @@
       vertical-align: -2px;
     }
 
-    .flag-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2px 6px;
-      border-radius: 5px;
-      font-size: 0.68rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--primary);
-    }
-
-    /* Header */
-    header {
+    /* Split-UX Top Bar (Western Minimal Search & Pill Actions + Eastern Bold Brand) */
+    .top-bar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 14px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
-    .brand h1 {
-      font-size: 1.55rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+    .brand-block {
+      background: var(--vermilion);
+      color: #ffffff;
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 12px 18px;
+      box-shadow: var(--hard-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .brand-title-row {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .brand-icon-wrap {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: var(--primary-soft);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: var(--primary);
-      display: inline-flex;
+    .brand-title-row h1 {
+      font-size: 1.45rem;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      display: flex;
       align-items: center;
-      justify-content: center;
+      gap: 8px;
     }
 
-    .brand p {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-top: 4px;
+    .brand-cn-tag {
+      background: var(--amber);
+      color: var(--ink);
+      border: 1.5px solid var(--line);
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 850;
     }
 
-    .header-controls {
+    .brand-sub {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.92);
+      font-weight: 500;
+    }
+
+    .minimal-utility-group {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
 
-    .pill-btn {
+    .soft-pill-btn {
       background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 8px 13px;
-      border-radius: 10px;
+      color: var(--ink);
+      border: 1px solid var(--line-soft);
+      padding: 9px 15px;
+      border-radius: 999px;
       font-size: 0.82rem;
-      font-weight: 600;
+      font-weight: 650;
       cursor: pointer;
-      transition: all 0.15s ease;
+      box-shadow: var(--soft-shadow);
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      transition: all 0.15s ease;
     }
 
-    .pill-btn:hover {
-      border-color: var(--primary);
-      background: var(--surface-2);
+    .soft-pill-btn:hover {
+      border-color: var(--line);
+      background: var(--surface-alt);
     }
 
-    .pill-btn.active {
-      background: var(--primary-dark);
-      border-color: var(--primary);
-      color: #fff;
+    .soft-pill-btn.active {
+      background: var(--slate-pill);
+      color: var(--surface);
+      border-color: var(--slate-pill);
     }
 
-    /* Warning Banner */
+    /* Voice Warning */
     .voice-warning {
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      color: var(--accent);
-      padding: 11px 15px;
-      border-radius: 12px;
+      background: var(--amber-soft);
+      border: 2px solid var(--line);
+      color: var(--ink);
+      padding: 12px 16px;
+      border-radius: 14px;
       font-size: 0.84rem;
       margin-bottom: 18px;
       display: none;
-      line-height: 1.45;
+      box-shadow: var(--hard-shadow-sm);
     }
 
     .warning-inner {
@@ -204,48 +215,288 @@
       gap: 10px;
     }
 
-    /* Stats + Daily Goal Bar */
-    .top-dashboard {
-      display: grid;
-      grid-template-columns: 1.45fr 1fr 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 22px;
+    /* Intro Screen — Hybrid Eastern Dense Blocks + Western Clean Spacing */
+    .intro-screen {
+      display: none;
+      margin-bottom: 24px;
+      animation: fadeIn 0.2s ease;
     }
 
-    @media (max-width: 840px) {
-      .top-dashboard {
+    .intro-screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .intro-bento {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 820px) {
+      .intro-bento {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .eastern-hero-card {
+      background: var(--vermilion);
+      color: #ffffff;
+      border: 2px solid var(--line);
+      border-radius: 20px;
+      padding: 28px 26px;
+      box-shadow: var(--hard-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .eastern-hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .eastern-hero-card h2 {
+      font-size: 1.95rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .amber-callout-box {
+      background: var(--amber);
+      color: #1e242b;
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 14px;
+      text-align: center;
+      font-weight: 900;
+      line-height: 1.15;
+      box-shadow: var(--hard-shadow-sm);
+      flex-shrink: 0;
+    }
+
+    .amber-callout-box .big-num {
+      font-size: 1.35rem;
+      display: block;
+    }
+
+    .amber-callout-box .sub-txt {
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+    }
+
+    .eastern-hero-card p {
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.95);
+    }
+
+    .eastern-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dark-cta-btn {
+      background: var(--slate-pill);
+      color: #ffffff;
+      border: 2px solid var(--line);
+      padding: 12px 22px;
+      border-radius: 14px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--hard-shadow-sm);
+      transition: transform 0.14s ease;
+    }
+
+    [data-theme="dark"] .dark-cta-btn {
+      background: var(--amber);
+      color: #12151c;
+    }
+
+    .dark-cta-btn:hover {
+      transform: translate(-1px, -1px);
+    }
+
+    .western-side-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .western-card {
+      background: var(--surface);
+      border: 1px solid var(--line-soft);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: var(--soft-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .western-card h3 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .western-card p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .intro-feature-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 760px) {
+      .intro-feature-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .feature-tile {
+      background: var(--surface);
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--hard-shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .feature-tile-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .mini-amber-tag {
+      background: var(--amber);
+      color: #1e242b;
+      border: 1.5px solid var(--line);
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      font-weight: 850;
+    }
+
+    .feature-tile span.desc {
+      font-size: 0.81rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .intro-footer-row {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line-soft);
+      border-radius: 14px;
+      padding: 12px 18px;
+    }
+
+    .intro-skip-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.83rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .main-app-shell {
+      display: none;
+    }
+
+    .main-app-shell.active {
+      display: block;
+    }
+
+    /* Dashboard Metrics Row */
+    .metrics-row {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 860px) {
+      .metrics-row {
         grid-template-columns: repeat(2, 1fr);
       }
     }
 
     @media (max-width: 480px) {
-      .top-dashboard {
+      .metrics-row {
         grid-template-columns: 1fr;
       }
     }
 
-    .stat-card {
+    .metric-box {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+      border: 2px solid var(--line);
+      border-radius: 16px;
       padding: 14px 16px;
+      box-shadow: var(--hard-shadow-sm);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 6px;
-      box-shadow: var(--shadow);
     }
 
-    .stat-header {
+    .metric-box.accent-amber {
+      background: var(--amber);
+      color: #1e242b;
+    }
+
+    .metric-box.accent-amber .metric-label,
+    .metric-box.accent-amber .metric-sub {
+      color: #1e242b;
+      opacity: 0.85;
+    }
+
+    .metric-box.accent-amber .metric-val {
+      color: #1e242b;
+    }
+
+    .metric-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 6px;
     }
 
-    .stat-label {
-      font-size: 0.74rem;
-      font-weight: 700;
+    .metric-label {
+      font-size: 0.72rem;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--muted);
@@ -254,76 +505,86 @@
       gap: 5px;
     }
 
-    .goal-select {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 0.75rem;
-      padding: 2px 6px;
-      cursor: pointer;
-    }
-
-    .stat-value {
+    .metric-val {
       font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--primary);
+      font-weight: 900;
+      color: var(--vermilion);
       display: flex;
       align-items: center;
       gap: 6px;
     }
 
+    .metric-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .goal-select {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1.5px solid var(--line);
+      border-radius: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      cursor: pointer;
+    }
+
     .progress-track {
       width: 100%;
-      height: 8px;
-      background: var(--surface-2);
+      height: 10px;
+      background: var(--surface);
+      border: 1.5px solid var(--line);
       border-radius: 999px;
       overflow: hidden;
-      margin-top: 2px;
     }
 
     .progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--primary), var(--success));
+      background: var(--vermilion);
       width: 0%;
-      border-radius: 999px;
-      transition: width 0.35s ease;
+      transition: width 0.3s ease;
     }
 
-    /* Main Navigation Tabs */
+    /* Navigation Tabs */
     .nav-tabs {
       display: flex;
       gap: 8px;
-      margin-bottom: 20px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
+      margin-bottom: 18px;
       flex-wrap: wrap;
     }
 
     .nav-tab {
       background: var(--surface);
-      color: var(--muted);
-      border: 1px solid var(--border);
+      color: var(--ink);
+      border: 1px solid var(--line-soft);
       padding: 9px 18px;
-      border-radius: 10px;
-      font-size: 0.9rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.15s ease;
       display: inline-flex;
       align-items: center;
       gap: 7px;
+      box-shadow: var(--soft-shadow);
+      transition: all 0.15s ease;
     }
 
     .nav-tab:hover {
-      color: var(--text);
-      border-color: var(--primary);
+      border-color: var(--line);
+      background: var(--surface-alt);
     }
 
     .nav-tab.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #0b1120;
+      background: var(--slate-pill);
+      color: #ffffff;
+      border-color: var(--line);
+      box-shadow: var(--hard-shadow-sm);
+    }
+
+    [data-theme="dark"] .nav-tab.active {
+      background: var(--vermilion);
+      color: #ffffff;
     }
 
     /* Module Grid */
@@ -337,19 +598,18 @@
     }
 
     .section-title-small {
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
+      font-size: 0.75rem;
+      font-weight: 850;
       text-transform: uppercase;
+      letter-spacing: 0.06em;
       color: var(--muted);
     }
 
     .tone-legend {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
-      font-size: 0.75rem;
-      color: var(--muted);
+      font-size: 0.73rem;
     }
 
     .tone-dot {
@@ -357,40 +617,41 @@
       align-items: center;
       gap: 4px;
       background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-weight: 600;
+      border: 1px solid var(--line-soft);
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-weight: 750;
     }
 
     .module-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 9px;
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      gap: 10px;
       margin-bottom: 20px;
     }
 
     .module-chip {
       background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 13px;
-      border-radius: 11px;
-      font-size: 0.84rem;
-      font-weight: 600;
+      border: 2px solid var(--line-soft);
+      color: var(--ink);
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-size: 0.83rem;
+      font-weight: 700;
       text-align: left;
       cursor: pointer;
-      transition: all 0.15s ease;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      box-shadow: var(--soft-shadow);
+      transition: all 0.14s ease;
     }
 
     .module-chip-left {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       min-width: 0;
     }
 
@@ -401,35 +662,36 @@
     }
 
     .module-chip:hover {
-      border-color: var(--primary);
-      background: var(--surface-2);
+      border-color: var(--line);
+      background: var(--surface-alt);
     }
 
     .module-chip.active {
-      background: var(--primary-soft);
-      border-color: var(--primary);
-      color: var(--primary);
-      font-weight: 700;
+      background: var(--amber);
+      color: #1e242b;
+      border-color: var(--line);
+      font-weight: 850;
+      box-shadow: var(--hard-shadow-sm);
     }
 
-    /* Search & Toolbar */
+    /* Search & Toolbar (Western Clean Bar) */
     .deck-toolbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 18px;
+      gap: 14px;
+      margin-bottom: 20px;
       background: var(--surface);
-      padding: 14px 16px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
+      border: 1px solid var(--line-soft);
+      border-radius: 18px;
+      padding: 16px 20px;
+      box-shadow: var(--soft-shadow);
     }
 
     .deck-info h2 {
-      font-size: 1.08rem;
-      font-weight: 800;
+      font-size: 1.12rem;
+      font-weight: 850;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -453,27 +715,27 @@
       position: relative;
       min-width: 210px;
       flex: 1;
-      max-width: 290px;
+      max-width: 280px;
     }
 
     .search-box input {
       width: 100%;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 30px 8px 32px;
-      border-radius: 9px;
-      font-size: 0.85rem;
+      background: var(--canvas-bg);
+      border: 1.5px solid var(--line-soft);
+      color: var(--ink);
+      padding: 9px 32px 9px 34px;
+      border-radius: 999px;
+      font-size: 0.84rem;
     }
 
     .search-box input:focus {
       outline: none;
-      border-color: var(--primary);
+      border-color: var(--line);
     }
 
     .search-icon-prefix {
       position: absolute;
-      left: 10px;
+      left: 12px;
       top: 50%;
       transform: translateY(-50%);
       color: var(--muted);
@@ -483,7 +745,7 @@
 
     .clear-search {
       position: absolute;
-      right: 8px;
+      right: 10px;
       top: 50%;
       transform: translateY(-50%);
       background: none;
@@ -492,80 +754,86 @@
       cursor: pointer;
       display: none;
       align-items: center;
-      justify-content: center;
     }
 
     .btn-primary {
-      background: var(--primary);
-      color: #0b1120;
-      border: none;
+      background: var(--vermilion);
+      color: #ffffff;
+      border: 2px solid var(--line);
+      padding: 8px 15px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--hard-shadow-sm);
+      transition: transform 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      transform: translate(-1px, -1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1.5px solid var(--line-soft);
       padding: 8px 14px;
-      border-radius: 9px;
+      border-radius: 12px;
       font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: opacity 0.15s;
-      white-space: nowrap;
-    }
-
-    .btn-primary:hover {
-      opacity: 0.9;
-    }
-
-    .btn-secondary {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 8px 13px;
-      border-radius: 9px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      box-shadow: var(--soft-shadow);
+      transition: all 0.14s ease;
       white-space: nowrap;
     }
 
     .btn-secondary:hover {
-      border-color: var(--primary);
+      border-color: var(--line);
+      background: var(--surface-alt);
     }
 
-    /* Phrase Cards Grid */
+    /* Phrase Cards — Eastern Bento Structure + Clean Western Spacing */
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 15px;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 18px;
     }
 
     .phrase-card {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 16px;
+      border: 2px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
-      box-shadow: var(--shadow);
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      gap: 14px;
+      box-shadow: var(--hard-shadow);
+      transition: transform 0.16s ease;
     }
 
     .phrase-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--primary);
+      transform: translate(-2px, -2px);
     }
 
     .phrase-card.speaking {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px var(--primary-soft);
+      border-color: var(--vermilion);
+      box-shadow: 0 0 0 3px var(--amber-soft), var(--hard-shadow);
     }
 
     .phrase-card.mastered {
-      border-left: 4px solid var(--success);
+      background: linear-gradient(180deg, var(--surface) 0%, rgba(220, 252, 231, 0.28) 100%);
+    }
+
+    [data-theme="dark"] .phrase-card.mastered {
+      background: linear-gradient(180deg, var(--surface) 0%, rgba(52, 211, 153, 0.08) 100%);
     }
 
     .card-header {
@@ -576,17 +844,18 @@
     }
 
     .pinyin-text {
-      font-size: 1.22rem;
-      font-weight: 800;
-      color: var(--primary);
-      line-height: 1.3;
+      font-size: 1.26rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--vermilion);
+      line-height: 1.25;
     }
 
     .hanzi-text {
-      font-size: 1.05rem;
-      color: var(--accent);
+      font-size: 1.04rem;
+      color: var(--teal);
       margin-top: 3px;
-      font-weight: 600;
+      font-weight: 800;
     }
 
     .hanzi-hidden {
@@ -595,60 +864,62 @@
 
     .vibe-tag {
       font-size: 0.7rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: var(--amber);
+      color: #1e242b;
+      border: 1.5px solid var(--line);
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      margin-top: 6px;
+      margin-top: 7px;
     }
 
     .tone-badges {
       display: flex;
       flex-wrap: wrap;
       gap: 5px;
-      margin-top: 7px;
+      margin-top: 8px;
     }
 
     .tone-pill {
       font-size: 0.71rem;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 7px;
+      border: 1.5px solid var(--line);
+      background: var(--canvas-bg);
     }
 
-    .t1 { color: var(--tone1); border-color: rgba(56, 189, 248, 0.35); }
-    .t2 { color: var(--tone2); border-color: rgba(16, 185, 129, 0.35); }
-    .t3 { color: var(--tone3); border-color: rgba(245, 158, 11, 0.35); }
-    .t4 { color: var(--tone4); border-color: rgba(244, 63, 94, 0.35); }
+    .t1 { color: var(--tone1); }
+    .t2 { color: var(--tone2); }
+    .t3 { color: var(--tone3); }
+    .t4 { color: var(--tone4); }
 
     .phonetic-hint {
-      font-size: 0.81rem;
-      color: var(--text);
-      background: var(--surface-2);
-      padding: 5px 9px;
-      border-radius: 7px;
+      font-size: 0.8rem;
+      color: var(--ink);
+      background: var(--teal-soft);
+      border: 1px solid var(--line-soft);
+      padding: 5px 10px;
+      border-radius: 9px;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      margin-top: 8px;
+      margin-top: 9px;
     }
 
+    /* Western Clean Meaning Box */
     .meaning-box {
-      margin-top: 10px;
-      padding: 9px 11px;
-      background: var(--surface-2);
-      border-radius: 10px;
-      border: 1px solid var(--border);
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: var(--canvas-bg);
+      border-radius: 14px;
+      border: 1px solid var(--line-soft);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
     }
 
     .meaning-row {
@@ -661,64 +932,76 @@
     .meaning-left {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       min-width: 0;
+    }
+
+    .lang-chip {
+      font-size: 0.68rem;
+      font-weight: 850;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line-soft);
+      color: var(--ink);
     }
 
     .english-meaning {
       font-size: 0.96rem;
-      font-weight: 700;
-      color: var(--text);
+      font-weight: 750;
+      color: var(--ink);
     }
 
     .malay-meaning {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
       color: var(--muted);
     }
 
     .mini-voice-btn {
       background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 4px 8px;
-      border-radius: 6px;
+      border: 1px solid var(--line-soft);
+      color: var(--ink);
+      padding: 4px 9px;
+      border-radius: 999px;
       font-size: 0.72rem;
-      font-weight: 700;
+      font-weight: 750;
       cursor: pointer;
       white-space: nowrap;
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      transition: all 0.15s;
+      transition: all 0.14s ease;
     }
 
     .mini-voice-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
+      border-color: var(--line);
+      background: var(--amber);
+      color: #1e242b;
     }
 
     .workplace-tip {
       font-size: 0.8rem;
       color: var(--muted);
-      line-height: 1.42;
-      border-top: 1px dashed var(--border);
-      padding-top: 8px;
+      line-height: 1.45;
+      border-top: 1px dashed var(--line-soft);
+      padding-top: 9px;
       display: flex;
       align-items: flex-start;
-      gap: 6px;
+      gap: 7px;
     }
 
     .speech-feedback {
       font-size: 0.78rem;
-      padding: 6px 9px;
-      border-radius: 7px;
-      background: var(--surface-2);
-      color: var(--muted);
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: var(--canvas-bg);
+      border: 1.5px solid var(--line);
+      color: var(--ink);
       display: none;
       align-items: center;
       gap: 6px;
-      margin-top: 6px;
+      margin-top: 7px;
     }
 
     .speech-feedback.visible {
@@ -728,56 +1011,60 @@
     .card-actions {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
-      gap: 6px;
-      margin-top: 8px;
+      gap: 7px;
+      margin-top: 9px;
     }
 
     .card-actions-secondary {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      margin-top: 6px;
+      gap: 7px;
+      margin-top: 7px;
     }
 
     .audio-btn {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
+      background: var(--surface-alt);
+      border: 2px solid var(--line);
+      color: var(--ink);
       padding: 8px 6px;
-      border-radius: 8px;
-      font-size: 0.79rem;
-      font-weight: 700;
+      border-radius: 11px;
+      font-size: 0.78rem;
+      font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 5px;
-      transition: all 0.15s;
+      box-shadow: var(--hard-shadow-sm);
+      transition: transform 0.12s ease, background-color 0.12s ease;
     }
 
     .audio-btn:hover {
-      background: var(--primary-dark);
-      border-color: var(--primary);
-      color: #fff;
+      transform: translate(-1px, -1px);
+      background: var(--amber);
+      color: #1e242b;
     }
 
     .audio-btn.bilingual-btn {
-      background: var(--primary-soft);
-      border-color: rgba(56, 189, 248, 0.35);
-      color: var(--primary);
-      font-size: 0.77rem;
+      background: var(--slate-pill);
+      color: #ffffff;
+      font-size: 0.76rem;
       padding: 7px 6px;
     }
 
+    [data-theme="dark"] .audio-btn.bilingual-btn {
+      background: var(--teal);
+      color: #0b1120;
+    }
+
     .audio-btn.bilingual-btn:hover {
-      background: var(--primary-dark);
-      color: #fff;
+      background: var(--vermilion);
+      color: #ffffff;
     }
 
     .audio-btn.recording {
       background: var(--danger);
-      border-color: var(--danger);
-      color: #fff;
+      color: #ffffff;
       animation: pulse 1s infinite;
     }
 
@@ -794,13 +1081,13 @@
     }
 
     .icon-mini-btn {
-      background: transparent;
-      border: 1px solid var(--border);
+      background: var(--surface);
+      border: 1.5px solid var(--line-soft);
       color: var(--muted);
       padding: 5px 8px;
-      border-radius: 7px;
-      font-size: 0.76rem;
-      font-weight: 600;
+      border-radius: 9px;
+      font-size: 0.74rem;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -808,17 +1095,18 @@
     }
 
     .icon-mini-btn:hover {
-      border-color: var(--primary);
-      color: var(--text);
+      border-color: var(--line);
+      color: var(--ink);
     }
 
     .icon-mini-btn.done {
       background: var(--success-soft);
-      border-color: var(--success);
+      border-color: var(--line);
       color: var(--success);
     }
 
     .icon-mini-btn.del:hover {
+      background: var(--danger-soft);
       border-color: var(--danger);
       color: var(--danger);
     }
@@ -832,16 +1120,19 @@
       display: block;
     }
 
-    /* Quiz Box */
-    .quiz-box {
+    /* Quiz & Add Forms */
+    .quiz-box, .form-box {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 26px;
-      max-width: 620px;
+      border: 2px solid var(--line);
+      border-radius: 22px;
+      padding: 28px 26px;
+      max-width: 660px;
       margin: 0 auto;
+      box-shadow: var(--hard-shadow);
+    }
+
+    .quiz-box {
       text-align: center;
-      box-shadow: var(--shadow);
     }
 
     .quiz-audio-btns {
@@ -860,43 +1151,33 @@
     }
 
     .quiz-option {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
+      background: var(--canvas-bg);
+      border: 2px solid var(--line-soft);
+      color: var(--ink);
       padding: 13px 16px;
-      border-radius: 10px;
+      border-radius: 14px;
       font-size: 0.94rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       text-align: left;
-      transition: all 0.15s;
+      transition: all 0.14s ease;
     }
 
     .quiz-option:hover:not(:disabled) {
-      border-color: var(--primary);
+      border-color: var(--line);
+      background: var(--surface-alt);
     }
 
     .quiz-option.correct {
       background: var(--success-soft);
-      border-color: var(--success);
+      border-color: var(--line);
       color: var(--success);
     }
 
     .quiz-option.wrong {
       background: var(--danger-soft);
-      border-color: var(--danger);
+      border-color: var(--line);
       color: var(--danger);
-    }
-
-    /* Add / Edit Phrase Form */
-    .form-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      max-width: 640px;
-      margin: 0 auto;
-      box-shadow: var(--shadow);
     }
 
     .form-box h2 {
@@ -912,199 +1193,42 @@
     .form-group label {
       display: block;
       font-size: 0.84rem;
-      font-weight: 700;
+      font-weight: 750;
       margin-bottom: 6px;
-      color: var(--text);
     }
 
     .form-group input, .form-group textarea {
       width: 100%;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 12px;
-      border-radius: 9px;
+      background: var(--canvas-bg);
+      border: 1.5px solid var(--line-soft);
+      color: var(--ink);
+      padding: 10px 13px;
+      border-radius: 12px;
       font-size: 0.92rem;
     }
 
     .form-group input:focus, .form-group textarea:focus {
       outline: none;
-      border-color: var(--primary);
+      border-color: var(--line);
     }
 
-    /* Intro / Welcome Screen */
-    .intro-screen {
-      display: none;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 36px 28px;
-      box-shadow: var(--shadow);
-      margin-bottom: 24px;
-      animation: fadeIn 0.25s ease;
-    }
-
-    .intro-screen.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .intro-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      margin-bottom: 14px;
-    }
-
-    .intro-hero h2 {
-      font-size: 2rem;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      line-height: 1.2;
-      margin-bottom: 10px;
-    }
-
-    .intro-hero p {
-      font-size: 0.96rem;
-      color: var(--muted);
-      max-width: 680px;
-      line-height: 1.6;
-    }
-
-    .intro-highlights {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin: 24px 0;
-    }
-
-    .intro-highlight-card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 15px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .intro-highlight-card strong {
-      font-size: 0.92rem;
-      color: var(--text);
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .intro-highlight-card span {
-      font-size: 0.81rem;
-      color: var(--muted);
-      line-height: 1.45;
-    }
-
-    .intro-quickstart {
-      background: var(--bg);
-      border: 1px dashed var(--border);
-      border-radius: 14px;
-      padding: 16px 18px;
-      margin-bottom: 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .intro-quickstart-text {
-      font-size: 0.85rem;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    .intro-quickstart-text strong {
-      color: var(--text);
-    }
-
-    .intro-quick-moods {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
-    .intro-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .btn-start-main {
-      background: var(--primary);
-      color: #0b1120;
-      border: none;
-      padding: 12px 22px;
-      border-radius: 11px;
-      font-size: 0.96rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-
-    .btn-start-main:hover {
-      transform: translateY(-1px);
-      opacity: 0.94;
-    }
-
-    .intro-skip-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 0.83rem;
-      color: var(--muted);
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .main-app-shell {
-      display: none;
-    }
-
-    .main-app-shell.active {
-      display: block;
-    }
-
-    /* Toast Notification */
+    /* Toast */
     .toast {
       position: fixed;
-      bottom: 22px;
-      right: 22px;
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--primary);
-      padding: 11px 16px;
-      border-radius: 10px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      box-shadow: var(--shadow);
+      bottom: 24px;
+      right: 24px;
+      background: var(--slate-pill);
+      color: #ffffff;
+      border: 2px solid var(--line);
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-size: 0.85rem;
+      font-weight: 750;
+      box-shadow: var(--hard-shadow-sm);
       opacity: 0;
-      transform: translateY(12px);
+      transform: translateY(10px);
       pointer-events: none;
-      transition: all 0.25s ease;
+      transition: all 0.22s ease;
       z-index: 999;
     }
 
@@ -1120,30 +1244,370 @@
       .search-box {
         max-width: 100%;
       }
+      .eastern-hero-card h2 {
+        font-size: 1.55rem;
+      }
     }
+  
+    /* === KOUYUZAN MOTION CHOREOGRAPHY (Inspired by Modern App Motion Design) === */
+    @keyframes springPopIn {
+      0% {
+        opacity: 0;
+        transform: translateY(16px) scale(0.95);
+      }
+      65% {
+        opacity: 1;
+        transform: translateY(-2px) scale(1.01);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-2px) rotate(-4deg); }
+    }
+
+    @keyframes sparkSpinPulse {
+      0% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.18) rotate(15deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    @keyframes orbPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(241, 90, 36, 0.35), var(--hard-shadow);
+      }
+      50% {
+        box-shadow: 0 0 0 8px rgba(241, 90, 36, 0), var(--hard-shadow);
+      }
+    }
+
+    @keyframes micOrbRing {
+      0% {
+        transform: scale(0.92);
+        opacity: 0.85;
+      }
+      70% {
+        transform: scale(1.22);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1.22);
+        opacity: 0;
+      }
+    }
+
+    @keyframes waveBounce {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+
+    @keyframes cursorBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    @keyframes screenMorphIn {
+      0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .brand-block {
+      animation: springPopIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    }
+
+    .brand-block:hover {
+      transform: translate(-2px, -2px);
+    }
+
+    .brand-logo-icon {
+      animation: logoFloat 3.4s ease-in-out infinite;
+    }
+
+    .brand-cn-tag {
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .brand-block:hover .brand-cn-tag {
+      transform: rotate(4deg) scale(1.06);
+    }
+
+    .soft-pill-btn {
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .soft-pill-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .soft-pill-btn:active {
+      transform: translateY(0) scale(0.96);
+    }
+
+    .intro-screen.active {
+      animation: screenMorphIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .main-app-shell.active {
+      animation: screenMorphIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .eastern-hero-card {
+      animation: springPopIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+    }
+
+    .western-card:nth-child(1) {
+      animation: springPopIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+    }
+
+    .western-card:nth-child(2) {
+      animation: springPopIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.19s both;
+    }
+
+    .feature-tile {
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .feature-tile:nth-child(1) { animation: springPopIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both; }
+    .feature-tile:nth-child(2) { animation: springPopIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.31s both; }
+    .feature-tile:nth-child(3) { animation: springPopIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both; }
+
+    .feature-tile:hover {
+      transform: translate(-2px, -3px);
+    }
+
+    .amber-callout-box .svg-icon,
+    .vibe-tag .svg-icon {
+      animation: sparkSpinPulse 2.8s ease-in-out infinite;
+    }
+
+    /* Live Typing Preview Pill on Intro Screen (Inspired by Gemini Prompt Morph) */
+    .intro-type-pill {
+      background: var(--canvas-bg);
+      border: 1.5px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+      box-shadow: var(--hard-shadow-sm);
+    }
+
+    .intro-type-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .type-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 14px;
+      background: var(--vermilion);
+      margin-left: 2px;
+      vertical-align: -2px;
+      animation: cursorBlink 0.9s infinite;
+    }
+
+    .type-send-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--vermilion);
+      color: #fff;
+      border: 1.5px solid var(--line);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .type-send-dot:hover {
+      transform: scale(1.12);
+    }
+
+    /* Staggered animations for Dashboard Metrics & Module Chips */
+    .metric-box {
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
+    .metric-box:nth-child(1) { animation: springPopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both; }
+    .metric-box:nth-child(2) { animation: springPopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.09s both; }
+    .metric-box:nth-child(3) { animation: springPopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both; }
+    .metric-box:nth-child(4) { animation: springPopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.19s both; }
+    .metric-box:hover {
+      transform: translate(-2px, -2px);
+    }
+
+    .module-chip {
+      animation: springPopIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+      animation-delay: calc(var(--i, 0) * 40ms);
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .module-chip:hover {
+      transform: translate(-2px, -2px);
+    }
+
+    .module-chip:active {
+      transform: scale(0.97);
+    }
+
+    /* Morphing Search Box */
+    .search-box {
+      transition: max-width 0.28s cubic-bezier(0.22, 1, 0.36, 1), flex 0.28s ease;
+    }
+
+    .search-box:focus-within {
+      max-width: 340px;
+    }
+
+    .search-box input {
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+
+    .search-box input:focus {
+      box-shadow: 0 0 0 3px var(--amber-soft);
+    }
+
+    /* Phrase Card Staggered Pop-In & Speaking Visualizer */
+    .phrase-card {
+      animation: springPopIn 0.46s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+      animation-delay: calc(var(--i, 0) * 55ms);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, box-shadow 0.2s ease, background 0.25s ease;
+      position: relative;
+    }
+
+    .phrase-card:hover {
+      transform: translate(-3px, -3px);
+    }
+
+    .phrase-card.speaking {
+      border-color: var(--vermilion);
+      animation: orbPulse 1.4s ease-in-out infinite;
+      transform: translate(-2px, -2px) scale(1.01);
+    }
+
+    .sound-wave-badge {
+      display: none;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 16px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--vermilion);
+      border: 1.5px solid var(--line);
+    }
+
+    .phrase-card.speaking .sound-wave-badge {
+      display: inline-flex;
+    }
+
+    .sound-wave-badge i {
+      display: block;
+      width: 2.5px;
+      height: 5px;
+      background: #ffffff;
+      border-radius: 2px;
+      animation: waveBounce 0.6s ease-in-out infinite;
+    }
+
+    .sound-wave-badge i:nth-child(2) { animation-delay: 0.15s; }
+    .sound-wave-badge i:nth-child(3) { animation-delay: 0.3s; }
+    .sound-wave-badge i:nth-child(4) { animation-delay: 0.45s; }
+
+    /* Buttons tactile spring */
+    .btn-primary, .btn-secondary, .audio-btn, .dark-cta-btn, .icon-mini-btn, .mini-voice-btn {
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-primary:active, .btn-secondary:active, .audio-btn:active, .dark-cta-btn:active, .icon-mini-btn:active, .mini-voice-btn:active {
+      transform: scale(0.95);
+    }
+
+    .audio-btn.recording {
+      position: relative;
+      overflow: visible;
+    }
+
+    .audio-btn.recording::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 14px;
+      border: 2px solid var(--danger);
+      animation: micOrbRing 1.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      pointer-events: none;
+    }
+
+    /* Panel & Quiz smooth transitions */
+    .panel.active {
+      animation: screenMorphIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .quiz-option {
+      animation: springPopIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+      animation-delay: calc(var(--i, 0) * 50ms);
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      transform: translateX(4px);
+    }
+
+    .toast {
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.22s ease;
+      transform: translateY(16px) scale(0.94);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
   </style>
 </head>
 <body>
   <div class="app-container">
-    <header>
-      <div class="brand">
-        <h1>
-          <span class="brand-icon-wrap">
-            <svg class="svg-icon svg-icon-lg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-          </span>
-          Daily Workplace Mandarin
-        </h1>
-        <p>Spoken Mandarin with female voices, English &amp; Malay audio meanings, tone guides &amp; mic check</p>
+    <!-- Top Split Bar: Eastern Bold Brand + Western Clean Pills -->
+    <header class="top-bar">
+      <div class="brand-block">
+        <div class="brand-title-row">
+          <h1>
+            <svg class="svg-icon svg-icon-lg brand-logo-icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            KouyuZan
+          </h1>
+          <span class="brand-cn-tag">口语赞</span>
+        </div>
+        <div class="brand-sub">Spoken Mandarin for Work &amp; Chill Chat</div>
       </div>
-      <div class="header-controls">
-        <button id="introBtn" class="pill-btn" onclick="openIntroScreen()">
+
+      <div class="minimal-utility-group">
+        <button id="introBtn" class="soft-pill-btn" onclick="openIntroScreen()">
           <svg class="svg-icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
           Intro
         </button>
-        <button id="toggleHanziBtn" class="pill-btn" onclick="toggleHanzi()"></button>
-        <button id="themeToggleBtn" class="pill-btn" onclick="toggleTheme()"></button>
-        <button class="pill-btn" onclick="testVoice()">
-          <svg class="svg-icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+        <button id="sfxToggleBtn" class="soft-pill-btn" onclick="toggleSfx()"></button>
+        <button id="toggleHanziBtn" class="soft-pill-btn" onclick="toggleHanzi()"></button>
+        <button id="themeToggleBtn" class="soft-pill-btn" onclick="toggleTheme()"></button>
+        <button class="soft-pill-btn" onclick="testVoice()">
+          <svg class="svg-icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
           Test Voice
         </button>
       </div>
@@ -1156,79 +1620,102 @@
       </div>
     </div>
 
-    <!-- INTRO / WELCOME SCREEN -->
-    <section id="introScreen" class="intro-screen active" aria-label="Let's Learn Mandarin Introduction">
-      <div class="intro-badge">
-        <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-        Let's Learn Mandarin • Workplace &amp; Casual Edition
-      </div>
-      <div class="intro-hero">
-        <h2>Let's Learn Mandarin for Everyday Work &amp; Chill Chat</h2>
-        <p>Built for fast, stress-free daily practice—starting with spoken Pinyin, visual tone badges, female audio playback in Mandarin, English &amp; Malay, and phrases for both office tasks and break-time conversations.</p>
+    <!-- INTRO SCREEN -->
+    <section id="introScreen" class="intro-screen active" aria-label="KouyuZan Welcome Screen">
+      <div class="intro-bento">
+        <div class="eastern-hero-card">
+          <div>
+            <div class="eastern-hero-top">
+              <h2>Let's Learn Mandarin for Work &amp; Free Time</h2>
+              <div class="amber-callout-box">
+                <span class="big-num">4 TONES</span>
+                <span class="sub-txt">VISUAL</span>
+              </div>
+            </div>
+            <p style="margin-top:14px;">High-utility spoken phrases with female voices across Mandarin, English &amp; Malay—built for office tasks, break-time chats, and casual hangouts.</p>
+          </div>
+
+          <div class="eastern-hero-actions">
+            <button class="dark-cta-btn" onclick="enterMainApp()">
+              <svg class="svg-icon" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              Let's Start Learning
+              <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </button>
+            <button class="soft-pill-btn" onclick="enterChillChatDirect()">
+              <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path></svg>
+              Free Time &amp; Chill Chat
+            </button>
+          </div>
+        </div>
+
+        <div class="western-side-stack">
+          <div class="western-card">
+            <h3>
+              <svg class="svg-icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+              Live Phrase Preview
+            </h3>
+            <div class="intro-type-pill">
+              <div class="intro-type-left">
+                <svg class="svg-icon svg-icon-sm" style="color:var(--vermilion);" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                <span><span id="introTypeText">Zǎoshang hǎo!</span><span class="type-cursor"></span></span>
+              </div>
+              <button class="type-send-dot" onclick="previewIntroVoice()" title="Play sample voice">
+                <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              </button>
+            </div>
+            <p>Hear Mandarin paired with energetic female English &amp; Malay meanings.</p>
+          </div>
+
+          <div class="western-card">
+            <h3>
+              <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              5–10 Min Daily Habit
+            </h3>
+            <p>Listen to one module, pick 1–2 phrases for today's shift or break, and use the mic check to test your speaking.</p>
+          </div>
+        </div>
       </div>
 
-      <div class="intro-highlights">
-        <div class="intro-highlight-card">
-          <strong>
-            <svg class="svg-icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
-            Listen &amp; Match Meaning
-          </strong>
-          <span>Hear Mandarin at normal or slow speed, plus quick English &amp; Malay audio translations.</span>
+      <div class="intro-feature-strip">
+        <div class="feature-tile">
+          <div class="feature-tile-head">
+            <span>Listen &amp; Translate</span>
+            <span class="mini-amber-tag">ZH / EN / BM</span>
+          </div>
+          <span class="desc">Normal speed, slow speed, or one-tap bilingual playback (ZH → EN / ZH → BM).</span>
         </div>
-        <div class="intro-highlight-card">
-          <strong>
-            <svg class="svg-icon" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
-            4 Tones Made Visual
-          </strong>
-          <span>Spot tone 1 (ˉ), 2 (ˊ), 3 (ˇ), and 4 (ˋ) color badges without guessing.</span>
+        <div class="feature-tile">
+          <div class="feature-tile-head">
+            <span>Tone Badges</span>
+            <span class="mini-amber-tag">1ˉ 2ˊ 3ˇ 4ˋ</span>
+          </div>
+          <span class="desc">Color-coded tone markers on every syllable so tones are clear at a glance.</span>
         </div>
-        <div class="intro-highlight-card">
-          <strong>
-            <svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
-            Mic Pronunciation Check
-          </strong>
-          <span>Test your speaking out loud and save custom office or casual phrases anytime.</span>
+        <div class="feature-tile">
+          <div class="feature-tile-head">
+            <span>Mic Speaking Check</span>
+            <span class="mini-amber-tag">SPEAK</span>
+          </div>
+          <span class="desc">Speak out loud into your mic and save custom office or casual phrases anytime.</span>
         </div>
       </div>
 
-      <div class="intro-quickstart">
-        <div class="intro-quickstart-text">
-          <strong>Quick Daily Tip:</strong> Spend just <strong>5–10 minutes</strong> a day—listen to one module, pick 1–2 phrases to use with teammates, and track your daily goal.
-        </div>
-        <button class="btn-secondary" onclick="previewIntroVoice()">
-          <svg class="svg-icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
-          Hear Intro Sample
-        </button>
-      </div>
-
-      <div class="intro-quick-moods">
-        <button class="btn-secondary" onclick="enterChillChatDirect()">
-          <svg class="svg-icon" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>
-          Quick Pick: Free Time &amp; Chill Chat
-          <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-        </button>
-      </div>
-
-      <div class="intro-actions">
-        <button class="btn-start-main" onclick="enterMainApp()">
-          <svg class="svg-icon" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-          Let's Start Learning
-          <svg class="svg-icon" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-        </button>
+      <div class="intro-footer-row">
         <label class="intro-skip-label">
           <input type="checkbox" id="skipIntroCheckbox" onchange="toggleSkipIntroPref(this.checked)" />
           Skip intro next time I open
         </label>
+        <span style="font-size:0.78rem; color:var(--muted);">KouyuZan • Offline-ready local HTML</span>
       </div>
     </section>
 
     <!-- MAIN APP SHELL -->
     <div id="mainAppShell" class="main-app-shell">
-      <!-- Top Stats & Daily Goal -->
-      <div class="top-dashboard">
-        <div class="stat-card">
-          <div class="stat-header">
-            <span class="stat-label">
+      <!-- Metrics Row -->
+      <div class="metrics-row">
+        <div class="metric-box accent-amber">
+          <div class="metric-top">
+            <span class="metric-label">
               <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
               Daily Practice Goal
             </span>
@@ -1239,37 +1726,37 @@
               <option value="20">20 / day</option>
             </select>
           </div>
-          <div class="stat-value" id="goalProgressText">0 / 10 Actions</div>
+          <div class="metric-val" id="goalProgressText">0 / 10 Actions</div>
           <div class="progress-track">
             <div class="progress-fill" id="goalProgressBar"></div>
           </div>
         </div>
 
-        <div class="stat-card">
-          <span class="stat-label">
+        <div class="metric-box">
+          <span class="metric-label">
             <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
             Daily Streak
           </span>
-          <div class="stat-value" id="streakVal">1 Day</div>
-          <span style="font-size:0.75rem; color:var(--muted);">Keep practicing daily</span>
+          <div class="metric-val" id="streakVal">1 Day</div>
+          <span class="metric-sub">Keep practicing daily</span>
         </div>
 
-        <div class="stat-card">
-          <span class="stat-label">
+        <div class="metric-box">
+          <span class="metric-label">
             <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
             Phrases Mastered
           </span>
-          <div class="stat-value" id="masteredVal">0 / 0</div>
-          <span style="font-size:0.75rem; color:var(--muted);">Marked as learned</span>
+          <div class="metric-val" id="masteredVal">0 / 0</div>
+          <span class="metric-sub">Marked as learned</span>
         </div>
 
-        <div class="stat-card">
-          <span class="stat-label">
+        <div class="metric-box">
+          <span class="metric-label">
             <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
             Quiz Score
           </span>
-          <div class="stat-value" id="quizScoreVal">0 pts</div>
-          <span style="font-size:0.75rem; color:var(--muted);">Ear training points</span>
+          <div class="metric-val" id="quizScoreVal">0 pts</div>
+          <span class="metric-sub">Ear training points</span>
         </div>
       </div>
 
@@ -1277,7 +1764,7 @@
       <div class="nav-tabs">
         <button class="nav-tab active" data-tab="learn" onclick="switchTab('learn', this)">
           <svg class="svg-icon" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-          Daily Modules
+          Modules
         </button>
         <button class="nav-tab" data-tab="quiz" onclick="switchTab('quiz', this)">
           <svg class="svg-icon" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path></svg>
@@ -1292,7 +1779,7 @@
       <!-- LEARN PANEL -->
       <div id="panel-learn" class="panel active">
         <div class="section-header-row">
-          <span class="section-title-small">Choose Daily Module</span>
+          <span class="section-title-small">Select Topic Module</span>
           <div class="tone-legend">
             <span class="tone-dot t1">1 ˉ Flat</span>
             <span class="tone-dot t2">2 ˊ Rising</span>
@@ -1303,6 +1790,7 @@
 
         <div class="module-grid" id="moduleGrid"></div>
 
+        <!-- Western Clean Search & Playback Bar -->
         <div class="deck-toolbar">
           <div class="deck-info">
             <h2 id="currentDeckTitle">Day 1: Greetings &amp; Small Talk</h2>
@@ -1318,7 +1806,7 @@
                 <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
               </button>
             </div>
-            <select id="playAllModeSelect" class="pill-btn" title="Choose Play All language sequence">
+            <select id="playAllModeSelect" class="goal-select" style="padding:8px 10px; border-radius:999px;" title="Choose Play All language sequence">
               <option value="zh">Play All: Mandarin Only</option>
               <option value="zh-en">Play All: Mandarin + English</option>
               <option value="zh-ms">Play All: Mandarin + Malay</option>
@@ -1340,7 +1828,7 @@
       <!-- QUIZ PANEL -->
       <div id="panel-quiz" class="panel">
         <div class="quiz-box">
-          <span class="stat-label" style="justify-content:center;">EAR TRAINING CHALLENGE</span>
+          <span class="metric-label" style="justify-content:center;">EAR TRAINING CHALLENGE</span>
           <h2 style="margin-top:6px;">Listen &amp; Pick the Correct Meaning</h2>
           <p style="color:var(--muted); font-size:0.86rem; margin-top:4px;">Press Listen to hear the spoken Mandarin phrase</p>
 
@@ -1355,7 +1843,7 @@
             </button>
           </div>
 
-          <div id="quizHint" style="font-size:0.9rem; color:var(--primary); min-height:22px; font-weight:600;"></div>
+          <div id="quizHint" style="font-size:0.9rem; color:var(--vermilion); min-height:22px; font-weight:750;"></div>
 
           <div class="quiz-options" id="quizOptions"></div>
 
@@ -1377,9 +1865,9 @@
         <div class="form-box">
           <h2 id="formHeading" style="margin-bottom:4px;">
             <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
-            Save a Phrase You Heard at Work
+            Save a Phrase You Heard
           </h2>
-          <p style="color:var(--muted); font-size:0.85rem; margin-bottom:16px;">Add terms or phrases your colleagues use daily. Saved automatically in your browser.</p>
+          <p style="color:var(--muted); font-size:0.85rem; margin-bottom:16px;">Add terms or phrases from work or chill chats. Saved automatically in your browser.</p>
 
           <input type="hidden" id="editPhraseId" value="" />
 
@@ -1404,8 +1892,8 @@
             <input type="text" id="newMalay" placeholder="e.g., Dah siap / Beres!" />
           </div>
           <div class="form-group">
-            <label>Workplace Context / Note (Optional)</label>
-            <textarea id="newTip" rows="2" placeholder="e.g., Used when a task or issue is resolved"></textarea>
+            <label>Context / Note (Optional)</label>
+            <textarea id="newTip" rows="2" placeholder="e.g., Used when a task is done or during break chat"></textarea>
           </div>
 
           <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
@@ -1548,7 +2036,8 @@
     let state = {
       showHanzi: false,
       skipIntro: false,
-      theme: "dark",
+      sfxEnabled: true,
+      theme: "warm",
       activeModuleId: "day1",
       masteredIds: [],
       dailyActions: 0,
@@ -1584,14 +2073,117 @@
       hanziBtn.classList.toggle("active", state.showHanzi);
 
       const themeBtn = document.getElementById("themeToggleBtn");
-      themeBtn.innerHTML = state.theme === "light"
-        ? `${ICONS.moon} Dark Mode`
-        : `${ICONS.sun} Light Mode`;
+      themeBtn.innerHTML = state.theme === "dark"
+        ? `${ICONS.sun} Warm Light`
+        : `${ICONS.moon} Dark Mode`;
+
+      const sfxBtn = document.getElementById("sfxToggleBtn");
+      if (sfxBtn) {
+        sfxBtn.innerHTML = `${ICONS.spark} UI SFX: ${state.sfxEnabled ? "ON" : "OFF"}`;
+        sfxBtn.classList.toggle("active", Boolean(state.sfxEnabled));
+      }
+    }
+
+    // Subtle Web Audio UI Sound Effects (Pop, Whoosh/Chime, Success, Mic)
+    let audioCtx = null;
+    function playUiSfx(type = "pop") {
+      if (!state.sfxEnabled) return;
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === "pop") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(420, now);
+          osc.frequency.exponentialRampToValueAtTime(680, now + 0.065);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        } else if (type === "chime") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(587.33, now);
+          osc.frequency.setValueAtTime(880, now + 0.08);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } else if (type === "mic") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(780, now + 0.11);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+          osc.start(now);
+          osc.stop(now + 0.14);
+        } else if (type === "swoosh") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(300, now);
+          osc.frequency.exponentialRampToValueAtTime(540, now + 0.12);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          osc.start(now);
+          osc.stop(now + 0.15);
+        }
+      } catch (e) {}
+    }
+
+    function toggleSfx() {
+      state.sfxEnabled = !state.sfxEnabled;
+      updateToggleButtonsUI();
+      saveState();
+      if (state.sfxEnabled) playUiSfx("chime");
+      showToast(state.sfxEnabled ? "UI motion SFX enabled." : "UI motion SFX muted.");
+    }
+
+    // Intro Typewriter Animation Loop
+    const INTRO_SAMPLES = [
+      "Zǎoshang hǎo! — Good morning!",
+      "Gǎo dìng le! — Settled / All done!",
+      "Xiànzài yǒu kòng ma? — Free right now?",
+      "Yìqǐ qù chī wǔfàn ma? — Lunch together?"
+    ];
+    let introTypeIdx = 0;
+    let introCharIdx = 0;
+    let introDeleting = false;
+
+    function runIntroTypewriter() {
+      const el = document.getElementById("introTypeText");
+      if (!el) return;
+      const currentStr = INTRO_SAMPLES[introTypeIdx];
+      if (!introDeleting) {
+        introCharIdx++;
+        el.textContent = currentStr.slice(0, introCharIdx);
+        if (introCharIdx >= currentStr.length) {
+          introDeleting = true;
+          setTimeout(runIntroTypewriter, 1650);
+          return;
+        }
+        setTimeout(runIntroTypewriter, 48);
+      } else {
+        introCharIdx--;
+        el.textContent = currentStr.slice(0, introCharIdx);
+        if (introCharIdx <= 0) {
+          introDeleting = false;
+          introTypeIdx = (introTypeIdx + 1) % INTRO_SAMPLES.length;
+          setTimeout(runIntroTypewriter, 260);
+          return;
+        }
+        setTimeout(runIntroTypewriter, 24);
+      }
     }
 
     function loadState() {
       try {
-        const saved = JSON.parse(localStorage.getItem("workplace_mandarin_en_v3"));
+        const saved = JSON.parse(localStorage.getItem("kouyuzan_state_v1"));
         if (saved && typeof saved === "object") {
           state = {
             ...state,
@@ -1613,7 +2205,7 @@
         state.lastVisitDate = today;
       }
 
-      document.documentElement.setAttribute("data-theme", state.theme || "dark");
+      document.documentElement.setAttribute("data-theme", state.theme || "warm");
       updateToggleButtonsUI();
       document.getElementById("dailyGoalSelect").value = String(state.dailyGoal || 10);
       document.getElementById("skipIntroCheckbox").checked = Boolean(state.skipIntro);
@@ -1634,12 +2226,14 @@
     }
 
     function enterMainApp() {
+      playUiSfx('swoosh');
       stopAllAudio();
       stopMicIfActive();
       applyIntroVisibility(false);
     }
 
     function enterChillChatDirect() {
+      playUiSfx('swoosh');
       stopAllAudio();
       stopMicIfActive();
       state.activeModuleId = "chill";
@@ -1653,6 +2247,7 @@
     }
 
     function openIntroScreen() {
+      playUiSfx('pop');
       stopAllAudio();
       stopMicIfActive();
       applyIntroVisibility(true);
@@ -1674,7 +2269,7 @@
     }
 
     function saveState() {
-      localStorage.setItem("workplace_mandarin_en_v3", JSON.stringify(state));
+      localStorage.setItem("kouyuzan_state_v1", JSON.stringify(state));
       updateStatsUI();
     }
 
@@ -1852,7 +2447,6 @@
       return badges.join("");
     }
 
-    // Speech Recognition (Single persistent instance)
     let sharedRecognition = null;
     let activeMicSession = null;
 
@@ -1918,10 +2512,11 @@
         isListening: true
       };
 
+      playUiSfx('mic');
       micBtn.classList.add("recording");
       micBtn.innerHTML = `${ICONS.mic} Listening...`;
       feedbackEl.className = "speech-feedback visible";
-      feedbackEl.style.color = "var(--text)";
+      feedbackEl.style.color = "var(--ink)";
       feedbackEl.innerHTML = `${ICONS.mic} Speak now: <strong>${escapeHtml(targetPinyin)}</strong>`;
 
       recognition.onresult = (event) => {
@@ -2007,14 +2602,16 @@
       const grid = document.getElementById("moduleGrid");
       grid.innerHTML = "";
 
-      modules.forEach(mod => {
+      modules.forEach((mod, idx) => {
         const btn = document.createElement("button");
         btn.className = "module-chip" + (mod.id === state.activeModuleId ? " active" : "");
+        btn.style.setProperty("--i", idx);
         const iconSvg = ICONS[mod.icon] || ICONS.folder;
-        btn.innerHTML = `<span class="module-chip-left">${iconSvg}<span>${escapeHtml(mod.title)}</span></span><span style="font-size:0.75rem; opacity:0.75;">${mod.phrases.length}</span>`;
+        btn.innerHTML = `<span class="module-chip-left">${iconSvg}<span>${escapeHtml(mod.title)}</span></span><span style="font-size:0.75rem; opacity:0.78;">${mod.phrases.length}</span>`;
         btn.onclick = () => {
           stopAllAudio();
           stopMicIfActive();
+          playUiSfx('pop');
           state.activeModuleId = mod.id;
           isShuffled = false;
           clearSearch(false);
@@ -2069,17 +2666,18 @@
       currentRenderedPhrases = phrases;
 
       if (phrases.length === 0) {
-        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:34px; color:var(--muted); background:var(--surface); border-radius:14px; border:1px dashed var(--border);">No matching phrases found. Try another keyword or add your own in <strong>Add / Manage Phrases</strong>.</div>`;
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:34px; color:var(--muted); background:var(--surface); border-radius:16px; border:1px dashed var(--line-soft);">No matching phrases found. Try another keyword or add your own in <strong>Add / Manage Phrases</strong>.</div>`;
         return;
       }
 
-      phrases.forEach(p => {
+      phrases.forEach((p, idx) => {
         const isMastered = state.masteredIds.includes(p.id);
         const isCustom = p.id.startsWith("cust_");
         const toneBadgesHtml = extractToneBadges(p.pinyin);
 
         const card = document.createElement("div");
         card.className = "phrase-card" + (isMastered ? " mastered" : "");
+        card.style.setProperty("--i", idx);
         card.id = "card-" + p.id;
         card.dataset.phraseId = p.id;
 
@@ -2091,6 +2689,7 @@
                 <div class="hanzi-text ${state.showHanzi ? "" : "hanzi-hidden"}">${escapeHtml(p.hanzi)}</div>
               </div>
               <div class="card-top-actions">
+                <span class="sound-wave-badge" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
                 ${isCustom ? `
                   <button class="icon-mini-btn" data-action="edit" data-id="${escapeHtml(p.id)}" title="Edit phrase">${ICONS.edit}</button>
                   <button class="icon-mini-btn del" data-action="delete" data-id="${escapeHtml(p.id)}" title="Delete phrase">${ICONS.trash}</button>
@@ -2108,7 +2707,7 @@
             <div class="meaning-box">
               <div class="meaning-row">
                 <div class="meaning-left">
-                  <span class="flag-badge">EN</span>
+                  <span class="lang-chip">EN</span>
                   <span class="english-meaning">${escapeHtml(p.english)}</span>
                 </div>
                 <button class="mini-voice-btn" data-action="speak-en" data-id="${escapeHtml(p.id)}" title="Listen English meaning">${ICONS.volumeSm} EN</button>
@@ -2116,7 +2715,7 @@
               ${p.malay ? `
               <div class="meaning-row">
                 <div class="meaning-left">
-                  <span class="flag-badge">BM</span>
+                  <span class="lang-chip">BM</span>
                   <span class="malay-meaning">${escapeHtml(p.malay)}</span>
                 </div>
                 <button class="mini-voice-btn" data-action="speak-bm" data-id="${escapeHtml(p.id)}" title="Dengar maksud Bahasa Melayu">${ICONS.volumeSm} BM</button>
@@ -2184,6 +2783,7 @@
     });
 
     function shuffleCurrentDeck() {
+      playUiSfx('swoosh');
       stopAllAudio();
       stopMicIfActive();
       isShuffled = true;
@@ -2238,7 +2838,7 @@
     }
 
     function toggleTheme() {
-      state.theme = state.theme === "dark" ? "light" : "dark";
+      state.theme = state.theme === "dark" ? "warm" : "dark";
       document.documentElement.setAttribute("data-theme", state.theme);
       updateToggleButtonsUI();
       saveState();
@@ -2255,6 +2855,7 @@
         state.masteredIds = state.masteredIds.filter(x => x !== id);
       } else {
         state.masteredIds.push(id);
+        playUiSfx('chime');
         showToast("Marked phrase as learned!");
       }
       saveState();
@@ -2284,6 +2885,7 @@
     }
 
     function switchTab(tabName, btnEl) {
+      playUiSfx('pop');
       stopAllAudio();
       stopMicIfActive();
       document.querySelectorAll(".nav-tab").forEach(t => t.classList.remove("active"));
@@ -2316,9 +2918,10 @@
       const optBox = document.getElementById("quizOptions");
       optBox.innerHTML = "";
 
-      options.forEach(opt => {
+      options.forEach((opt, idx) => {
         const btn = document.createElement("button");
         btn.className = "quiz-option";
+        btn.style.setProperty("--i", idx);
         btn.textContent = opt.malay ? `${opt.english} / ${opt.malay}` : opt.english;
         btn.dataset.phraseId = opt.id;
         btn.onclick = () => handleQuizChoice(btn, opt.id === currentQuizPhrase.id);
@@ -2349,6 +2952,7 @@
       if (isCorrect) {
         btnEl.classList.add("correct");
         state.quizScore += 10;
+        playUiSfx('chime');
         incrementDailyAction();
         showToast("+10 pts! Correct answer!");
       } else {
@@ -2445,7 +3049,7 @@
       document.getElementById("newEnglish").value = "";
       document.getElementById("newMalay").value = "";
       document.getElementById("newTip").value = "";
-      document.getElementById("formHeading").innerHTML = `${ICONS.plusCircle} Save a Phrase You Heard at Work`;
+      document.getElementById("formHeading").innerHTML = `${ICONS.plusCircle} Save a Phrase You Heard`;
       document.getElementById("savePhraseBtn").innerHTML = `${ICONS.save} Save Phrase`;
       document.getElementById("cancelEditBtn").style.display = "none";
     }
@@ -2455,7 +3059,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "workplace-mandarin-backup.json";
+      a.download = "kouyuzan-backup.json";
       a.click();
       URL.revokeObjectURL(url);
       showToast("JSON backup downloaded!");
@@ -2500,6 +3104,7 @@
     renderModuleGrid();
     renderCards();
     updateStatsUI();
+    runIntroTypewriter();
   </script>
 </body>
 </html>
