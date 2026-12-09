@@ -1581,9 +1581,294 @@
       transform: translateY(0) scale(1);
     }
 
+  
+    /* === 3-SECOND KINETIC PHRASE TRANSITION SPLASH === */
+    @keyframes kineticOverlayIn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes kineticOverlayOut {
+      0% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.04); }
+    }
+
+    @keyframes floatPhraseChip {
+      0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.88) rotate(var(--rot, 0deg));
+      }
+      18% {
+        opacity: 1;
+        transform: translateY(0) scale(1.03) rotate(var(--rot, 0deg));
+      }
+      82% {
+        opacity: 1;
+        transform: translateY(-4px) scale(1) rotate(var(--rot, 0deg));
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-16px) scale(0.95) rotate(var(--rot, 0deg));
+      }
+    }
+
+    @keyframes centerHeroWord {
+      0% {
+        opacity: 0;
+        transform: scale(0.82) translateY(14px);
+      }
+      22% {
+        opacity: 1;
+        transform: scale(1.04) translateY(0);
+      }
+      78% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(1.08) translateY(-10px);
+      }
+    }
+
+    @keyframes splashBarFill {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+
+    .kinetic-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--canvas-bg);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow: hidden;
+    }
+
+    .kinetic-splash.active {
+      display: flex;
+      animation: kineticOverlayIn 0.22s ease forwards;
+    }
+
+    .kinetic-splash.closing {
+      animation: kineticOverlayOut 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .kinetic-stage {
+      position: relative;
+      width: 100%;
+      max-width: 960px;
+      min-height: 430px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .kinetic-center-card {
+      position: relative;
+      z-index: 3;
+      background: var(--vermilion);
+      color: #ffffff;
+      border: 2.5px solid var(--line);
+      border-radius: 24px;
+      padding: 26px 34px;
+      box-shadow: var(--hard-shadow);
+      text-align: center;
+      max-width: 480px;
+      width: 100%;
+      animation: centerHeroWord 2.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .kinetic-center-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--amber);
+      color: #1e242b;
+      border: 1.5px solid var(--line);
+      border-radius: 999px;
+      padding: 3px 12px;
+      font-size: 0.74rem;
+      font-weight: 850;
+      margin-bottom: 10px;
+    }
+
+    .kinetic-center-pinyin {
+      font-size: 2.15rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .kinetic-center-hanzi {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--amber);
+      margin-top: 4px;
+    }
+
+    .kinetic-center-trans {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1.5px dashed rgba(255, 255, 255, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.94rem;
+      font-weight: 750;
+    }
+
+    .kinetic-center-trans span.bm {
+      font-size: 0.85rem;
+      opacity: 0.92;
+      font-weight: 600;
+    }
+
+    .kinetic-pill-cloud {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .k-float-pill {
+      position: absolute;
+      background: var(--surface);
+      color: var(--ink);
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 10px 14px;
+      box-shadow: var(--hard-shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      opacity: 0;
+      animation: floatPhraseChip 2.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: var(--delay, 0ms);
+    }
+
+    .k-float-pill.amber {
+      background: var(--amber);
+      color: #1e242b;
+    }
+
+    .k-float-pill.teal {
+      background: var(--teal);
+      color: #ffffff;
+    }
+
+    .k-float-zh {
+      font-size: 0.92rem;
+      font-weight: 900;
+    }
+
+    .k-float-tr {
+      font-size: 0.74rem;
+      font-weight: 700;
+      opacity: 0.88;
+    }
+
+    .kinetic-progress-wrap {
+      position: relative;
+      z-index: 4;
+      margin-top: 22px;
+      width: 240px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .kinetic-progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .kinetic-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--vermilion);
+      animation: splashBarFill 2.85s linear forwards;
+    }
+
+    .kinetic-skip-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    @media (max-width: 720px) {
+      .k-float-pill {
+        padding: 7px 10px;
+        font-size: 0.8rem;
+      }
+      .k-float-pill.hide-mobile {
+        display: none;
+      }
+      .kinetic-center-pinyin {
+        font-size: 1.7rem;
+      }
+    }
+
+  
+    .active-lang-pill {
+      font-size: 0.65rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      color: #ffffff;
+      padding-right: 3px;
+      text-transform: uppercase;
+    }
+
+    .icon-mini-btn.copied {
+      background: var(--amber);
+      border-color: var(--line);
+      color: #1e242b;
+    }
+
   </style>
 </head>
 <body>
+  <!-- 3-SECOND KINETIC PHRASE SPLASH -->
+  <div id="kineticSplash" class="kinetic-splash" aria-hidden="true">
+    <div class="kinetic-stage">
+      <div id="kineticPillCloud" class="kinetic-pill-cloud"></div>
+
+      <div class="kinetic-center-card" id="kineticCenterCard">
+        <div class="kinetic-center-badge">
+          <svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          KouyuZan • 口语赞
+        </div>
+        <div class="kinetic-center-pinyin">Nǐ hǎo ma!</div>
+        <div class="kinetic-center-hanzi">你好吗？ • 早上好 • 搞定了</div>
+        <div class="kinetic-center-trans">
+          <span>EN: How are you? / Good morning!</span>
+          <span class="bm">BM: Apa khabar? / Selamat pagi!</span>
+        </div>
+      </div>
+
+      <div class="kinetic-progress-wrap">
+        <div class="kinetic-progress-track">
+          <div id="kineticProgressBar" class="kinetic-progress-bar"></div>
+        </div>
+        <button class="kinetic-skip-btn" onclick="finishKineticSplash()">Skip →</button>
+      </div>
+    </div>
+  </div>
+
   <div class="app-container">
     <!-- Top Split Bar: Eastern Bold Brand + Western Clean Pills -->
     <header class="top-bar">
@@ -1943,7 +2228,8 @@
       star: '<svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>',
       flame: '<svg class="svg-icon" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>',
       save: '<svg class="svg-icon" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>',
-      plusCircle: '<svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>'
+      plusCircle: '<svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>',
+      copy: '<svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>'
     };
 
     const DEFAULT_MODULES = [
@@ -2028,7 +2314,13 @@
           { id: "c1_3", hanzi: "我最近在玩这个", pinyin: "Wǒ zuìjìn zài wán zhège", phonetic: "Woh zway-jin zai wan juh-guh", english: "I've been playing this lately", malay: "Aku tengah main benda ni lately", vibe: "Chill", tip: "Easy opener when showing a game, gadget, or fun app." },
           { id: "c1_4", hanzi: "先休息一下吧", pinyin: "Xiān xiūxi yíxià ba", phonetic: "Shian shyoh-shee ee-shia ba", english: "Let's take a quick breather", malay: "Rehat kejap la dulu", vibe: "Break Time", tip: "Natural when stepping away from screens or tasks for a few minutes." },
           { id: "c1_5", hanzi: "你平时喜欢做什么？", pinyin: "Nǐ píngshí xǐhuan zuò shénme?", phonetic: "Nee ping-shir shee-hwan zwaw shen-muh?", english: "What do you usually like doing?", malay: "Biasanya kau suka buat apa?", vibe: "Chill", tip: "Friendly way to learn about hobbies, music, food, or sports." },
-          { id: "c1_6", hanzi: "哈哈，真的假的？", pinyin: "Hāhā, zhēnde jiǎde?", phonetic: "Ha-ha, jen-duh jia-duh?", english: "Haha, for real or not?", malay: "Haha, betul ke main-main ni?", vibe: "Chill", tip: "Playful reaction during light bantering with teammates." }
+          { id: "c1_6", hanzi: "哈哈，真的假的？", pinyin: "Hāhā, zhēnde jiǎde?", phonetic: "Ha-ha, jen-duh jia-duh?", english: "Haha, for real or not?", malay: "Haha, betul ke main-main ni?", vibe: "Chill", tip: "Playful reaction during light bantering with teammates." },
+          { id: "c1_7", hanzi: "最近有什么好看的戏？", pinyin: "Zuìjìn yǒu shénme hǎokàn de xì?", phonetic: "Zway-jin yo shen-muh hao-kan duh shee?", english: "Any good movies or shows lately?", malay: "Lately ada cerita atau movie best tak?", vibe: "Chill", tip: "Natural Malaysian Mandarin ('xì' = show/movie) during break chat." },
+          { id: "c1_8", hanzi: "你要不要一起去打包？", pinyin: "Nǐ yào bú yào yìqǐ qù dǎbāo?", phonetic: "Nee yao boo yao ee-chee chyoo da-bao?", english: "Want to go grab takeaway together?", malay: "Nak pergi tapau makan sekali tak?", vibe: "Break Time", tip: "Very common local term ('dǎbāo' = tapau/takeaway) at lunch or tea time." },
+          { id: "c1_9", hanzi: "这首歌很好听！", pinyin: "Zhè shǒu gē hěn hǎotīng!", phonetic: "Juh shoh guh hen hao-ting!", english: "This song sounds really good!", malay: "Lagu ni sedap didengar!", vibe: "Chill", tip: "Great comment when someone plays music in the office or car." },
+          { id: "c1_10", hanzi: "晚上有空一起打游戏吗？", pinyin: "Wǎnshang yǒu kòng yìqǐ dǎ yóuxì ma?", phonetic: "Wan-shang yo kong ee-chee da yo-shee ma?", english: "Free tonight to play games together?", malay: "Malam ni free tak nak main game sekali?", vibe: "Weekend", tip: "Friendly invite for gaming buddies after work hours." },
+          { id: "c1_11", hanzi: "周末好好休息一下", pinyin: "Zhōumò hǎohao xiūxi yíxià", phonetic: "Joh-moh hao-hao shyoh-shee ee-shia", english: "Get some good rest this weekend", malay: "Hujung minggu ni rehat puas-puas", vibe: "Weekend", tip: "Warm Friday sign-off to wish colleagues a relaxing weekend." },
+          { id: "c1_12", hanzi: "我也这么觉得！", pinyin: "Wǒ yě zhème juéde!", phonetic: "Woh yeh juh-muh jyweh-duh!", english: "I think so too! / Totally agree!", malay: "Aku pun rasa macam tu!", vibe: "Chill", tip: "Easy way to agree enthusiastically in any casual conversation." }
         ]
       }
     ];
@@ -2225,11 +2517,94 @@
       }
     }
 
+    const KINETIC_FLOATING_WORDS = [
+      { zh: "Nǐ hǎo ma? (你好吗)", tr: "How are you? • Apa khabar?", top: "4%", left: "4%", rot: "-3deg", delay: "60ms", cls: "amber", mobile: true },
+      { zh: "Zǎoshang hǎo (早上好)", tr: "Good morning • Selamat pagi", top: "6%", right: "5%", rot: "3deg", delay: "160ms", cls: "", mobile: true },
+      { zh: "Gǎo dìng le! (搞定了)", tr: "All done! • Dah siap!", top: "36%", left: "1%", rot: "-2deg", delay: "260ms", cls: "teal", mobile: false },
+      { zh: "Méi wèntí (没问题)", tr: "No problem • Tiada masalah", top: "38%", right: "2%", rot: "2.5deg", delay: "340ms", cls: "amber", mobile: false },
+      { zh: "Xiànzài yǒu kòng ma? (现在有空吗)", tr: "Free right now? • Sekarang free ke?", bottom: "8%", left: "5%", rot: "2deg", delay: "420ms", cls: "", mobile: true },
+      { zh: "Yìqǐ chī wǔfàn ba! (一起吃午饭吧)", tr: "Let's have lunch! • Jom makan!", bottom: "6%", right: "4%", rot: "-2.5deg", delay: "500ms", cls: "teal", mobile: true },
+      { zh: "Xīnkǔ nǐ le (辛苦你了)", tr: "Thanks for your hard work • Terima kasih", top: "17%", left: "26%", rot: "1.5deg", delay: "120ms", cls: "", mobile: false },
+      { zh: "Hǎo de, zhīdào le (好的知道了)", tr: "Okay, got it • Baik faham", bottom: "18%", right: "22%", rot: "-1.5deg", delay: "300ms", cls: "amber", mobile: false }
+    ];
+
+    let kineticSplashTimer = null;
+    let kineticCloseTimer = null;
+    let pendingAfterSplashCallback = null;
+
+    function triggerKineticSplash(onComplete) {
+      clearTimeout(kineticSplashTimer);
+      clearTimeout(kineticCloseTimer);
+      pendingAfterSplashCallback = onComplete || null;
+
+      const splash = document.getElementById("kineticSplash");
+      const cloud = document.getElementById("kineticPillCloud");
+      const centerCard = document.getElementById("kineticCenterCard");
+      const progBar = document.getElementById("kineticProgressBar");
+
+      cloud.innerHTML = KINETIC_FLOATING_WORDS.map(item => {
+        const posStyle = [
+          item.top ? `top:${item.top};` : "",
+          item.bottom ? `bottom:${item.bottom};` : "",
+          item.left ? `left:${item.left};` : "",
+          item.right ? `right:${item.right};` : "",
+          `--rot:${item.rot};`,
+          `--delay:${item.delay};`
+        ].join("");
+        return `<div class="k-float-pill ${item.cls} ${item.mobile ? "" : "hide-mobile"}" style="${posStyle}">
+          <span class="k-float-zh">${escapeHtml(item.zh)}</span>
+          <span class="k-float-tr">${escapeHtml(item.tr)}</span>
+        </div>`;
+      }).join("");
+
+      // Restart CSS animations cleanly
+      splash.classList.remove("closing");
+      splash.classList.add("active");
+      centerCard.style.animation = "none";
+      progBar.style.animation = "none";
+      void centerCard.offsetWidth;
+      centerCard.style.animation = "";
+      progBar.style.animation = "";
+
+      // Speak cheerful bilingual greeting during the 3-second splash
+      speakUtterance("你好吗！早上好！", "zh-CN", 1.12, null, () => {
+        setTimeout(() => {
+          speakUtterance("How are you! Apa khabar!", "en-US", 1.32, null, null, false, false);
+        }, 20);
+      }, false, true);
+
+      kineticSplashTimer = setTimeout(() => {
+        finishKineticSplash();
+      }, 2850);
+    }
+
+    function finishKineticSplash() {
+      clearTimeout(kineticSplashTimer);
+      clearTimeout(kineticCloseTimer);
+      const splash = document.getElementById("kineticSplash");
+      if (!splash.classList.contains("active")) return;
+
+      playUiSfx("chime");
+      splash.classList.add("closing");
+
+      if (pendingAfterSplashCallback) {
+        const cb = pendingAfterSplashCallback;
+        pendingAfterSplashCallback = null;
+        cb();
+      }
+
+      kineticCloseTimer = setTimeout(() => {
+        splash.classList.remove("active", "closing");
+      }, 340);
+    }
+
     function enterMainApp() {
       playUiSfx('swoosh');
       stopAllAudio();
       stopMicIfActive();
-      applyIntroVisibility(false);
+      triggerKineticSplash(() => {
+        applyIntroVisibility(false);
+      });
     }
 
     function enterChillChatDirect() {
@@ -2240,10 +2615,12 @@
       isShuffled = false;
       clearSearch(false);
       saveState();
-      applyIntroVisibility(false);
-      switchTab("learn", document.querySelector('.nav-tab[data-tab="learn"]'));
-      renderModuleGrid();
-      renderCards();
+      triggerKineticSplash(() => {
+        applyIntroVisibility(false);
+        switchTab("learn", document.querySelector('.nav-tab[data-tab="learn"]'));
+        renderModuleGrid();
+        renderCards();
+      });
     }
 
     function openIntroScreen() {
@@ -2376,7 +2753,13 @@
       document.querySelectorAll(".phrase-card").forEach(c => c.classList.remove("speaking"));
       if (cardId) {
         const cardEl = document.getElementById("card-" + cardId);
-        if (cardEl) cardEl.classList.add("speaking");
+        if (cardEl) {
+          cardEl.classList.add("speaking");
+          const langLabel = cardEl.querySelector(".active-lang-pill");
+          if (langLabel) {
+            langLabel.textContent = lang.startsWith("zh") ? "ZH" : (lang.startsWith("ms") || lang.startsWith("id") ? "BM" : "EN");
+          }
+        }
       }
 
       let finished = false;
@@ -2689,7 +3072,8 @@
                 <div class="hanzi-text ${state.showHanzi ? "" : "hanzi-hidden"}">${escapeHtml(p.hanzi)}</div>
               </div>
               <div class="card-top-actions">
-                <span class="sound-wave-badge" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span class="sound-wave-badge" aria-hidden="true"><span class="active-lang-pill">ZH</span><i></i><i></i><i></i></span>
+                <button class="icon-mini-btn" data-action="copy" data-id="${escapeHtml(p.id)}" title="Copy Pinyin &amp; meaning">${ICONS.copy}</button>
                 ${isCustom ? `
                   <button class="icon-mini-btn" data-action="edit" data-id="${escapeHtml(p.id)}" title="Edit phrase">${ICONS.edit}</button>
                   <button class="icon-mini-btn del" data-action="delete" data-id="${escapeHtml(p.id)}" title="Delete phrase">${ICONS.trash}</button>
@@ -2773,6 +3157,8 @@
         speakBilingual(p.hanzi, bm, lang, p.id);
       } else if (action === "mic") {
         startMicPractice(p.id, p.hanzi, p.pinyin);
+      } else if (action === "copy") {
+        copyPhraseToClipboard(p, btn);
       } else if (action === "master") {
         toggleMastered(p.id);
       } else if (action === "edit") {
@@ -2848,6 +3234,30 @@
       state.dailyGoal = parseInt(val, 10) || 10;
       saveState();
       showToast(`Daily goal updated to ${state.dailyGoal} actions.`);
+    }
+
+    function copyPhraseToClipboard(p, btnEl) {
+      const textToCopy = `${p.pinyin} (${p.hanzi}) — ${p.english}${p.malay ? " / " + p.malay : ""}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(textToCopy).catch(() => {});
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = textToCopy;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      playUiSfx("pop");
+      showToast(`Copied: ${p.pinyin}`);
+      if (btnEl) {
+        btnEl.classList.add("copied");
+        btnEl.innerHTML = ICONS.check;
+        setTimeout(() => {
+          btnEl.classList.remove("copied");
+          btnEl.innerHTML = ICONS.copy;
+        }, 1200);
+      }
     }
 
     function toggleMastered(id) {
