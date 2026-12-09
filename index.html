@@ -3,16 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<<<<<<< HEAD
-    <meta name="theme-color" content="#f15a24" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="KouyuZan" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <link id="appleTouchIcon" rel="apple-touch-icon" href="" />
-  <link id="appManifestLink" rel="manifest" href="" />
-=======
->>>>>>> d4404dd9fed40e34c328e77ff2e063b3ba7833e6
   <title>KouyuZan — Eastern UX × Western Minimal</title>
   <style>
     :root, [data-theme="warm"] {
@@ -1591,7 +1581,6 @@
       transform: translateY(0) scale(1);
     }
 
-<<<<<<< HEAD
   
     /* === 3-SECOND KINETIC PHRASE TRANSITION SPLASH === */
     @keyframes kineticOverlayIn {
@@ -1850,111 +1839,6 @@
       color: #1e242b;
     }
 
-  
-    /* === PWA INSTALL BUTTON & SAFARI / CHROME INSTALL MODAL === */
-    .soft-pill-btn.install-cta {
-      background: var(--amber);
-      color: #1e242b;
-      border: 1.5px solid var(--line);
-      font-weight: 800;
-      box-shadow: var(--hard-shadow-sm);
-    }
-
-    .soft-pill-btn.install-cta:hover {
-      background: var(--vermilion);
-      color: #ffffff;
-    }
-
-    .install-modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 10000;
-      background: rgba(18, 21, 28, 0.68);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      animation: kineticOverlayIn 0.2s ease forwards;
-    }
-
-    .install-modal-backdrop.active {
-      display: flex;
-    }
-
-    .install-modal-card {
-      background: var(--surface);
-      color: var(--ink);
-      border: 2.5px solid var(--line);
-      border-radius: 22px;
-      padding: 24px;
-      max-width: 480px;
-      width: 100%;
-      box-shadow: var(--hard-shadow);
-      animation: springPopIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .install-modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .install-modal-header h3 {
-      font-size: 1.15rem;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .install-steps-box {
-      background: var(--canvas-bg);
-      border: 1.5px solid var(--line-soft);
-      border-radius: 14px;
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 0.85rem;
-      line-height: 1.5;
-    }
-
-    .install-step-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .step-num-badge {
-      background: var(--vermilion);
-      color: #ffffff;
-      border: 1.5px solid var(--line);
-      border-radius: 8px;
-      min-width: 24px;
-      height: 24px;
-      font-size: 0.75rem;
-      font-weight: 900;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .install-note-banner {
-      background: var(--teal-soft);
-      border: 1.5px solid var(--line-soft);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.78rem;
-      color: var(--ink);
-      line-height: 1.45;
-    }
-
   </style>
 </head>
 <body>
@@ -1985,11 +1869,6 @@
     </div>
   </div>
 
-=======
-  </style>
-</head>
-<body>
->>>>>>> d4404dd9fed40e34c328e77ff2e063b3ba7833e6
   <div class="app-container">
     <!-- Top Split Bar: Eastern Bold Brand + Western Clean Pills -->
     <header class="top-bar">
@@ -2016,13 +1895,6 @@
           <svg class="svg-icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
           Test Voice
         </button>
-<<<<<<< HEAD
-        <button id="installAppBtn" class="soft-pill-btn install-cta" onclick="handleInstallClick()">
-          <svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-          Install App
-        </button>
-=======
->>>>>>> d4404dd9fed40e34c328e77ff2e063b3ba7833e6
       </div>
     </header>
 
@@ -2330,28 +2202,7 @@
     </div><!-- /mainAppShell -->
   </div>
 
-<<<<<<< HEAD
-    <div id="toast" class="toast"></div>
-
-  <!-- INSTALL APP GUIDE MODAL (Chrome & Safari) -->
-  <div id="installModal" class="install-modal-backdrop" onclick="if(event.target===this) closeInstallModal()">
-    <div class="install-modal-card">
-      <div class="install-modal-header">
-        <h3>
-          <svg class="svg-icon" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
-          Install KouyuZan App
-        </h3>
-        <button class="icon-mini-btn" onclick="closeInstallModal()" title="Close">✕</button>
-      </div>
-      <div id="installModalBody"></div>
-      <div id="installDirectActionRow" style="display:none; justify-content:flex-end; gap:8px;">
-        <button class="btn-primary" onclick="triggerNativeInstallPrompt()">Install Now</button>
-      </div>
-    </div>
-  </div>
-=======
   <div id="toast" class="toast"></div>
->>>>>>> d4404dd9fed40e34c328e77ff2e063b3ba7833e6
 
   <script>
     const ICONS = {
@@ -2377,12 +2228,8 @@
       star: '<svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>',
       flame: '<svg class="svg-icon" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>',
       save: '<svg class="svg-icon" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>',
-<<<<<<< HEAD
       plusCircle: '<svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>',
       copy: '<svg class="svg-icon svg-icon-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>'
-=======
-      plusCircle: '<svg class="svg-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>'
->>>>>>> d4404dd9fed40e34c328e77ff2e063b3ba7833e6
     };
 
     const DEFAULT_MODULES = [
@@ -2467,7 +2314,6 @@
           { id: "c1_3", hanzi: "我最近在玩这个", pinyin: "Wǒ zuìjìn zài wán zhège", phonetic: "Woh zway-jin zai wan juh-guh", english: "I've been playing this lately", malay: "Aku tengah main benda ni lately", vibe: "Chill", tip: "Easy opener when showing a game, gadget, or fun app." },
           { id: "c1_4", hanzi: "先休息一下吧", pinyin: "Xiān xiūxi yíxià ba", phonetic: "Shian shyoh-shee ee-shia ba", english: "Let's take a quick breather", malay: "Rehat kejap la dulu", vibe: "Break Time", tip: "Natural when stepping away from screens or tasks for a few minutes." },
           { id: "c1_5", hanzi: "你平时喜欢做什么？", pinyin: "Nǐ píngshí xǐhuan zuò shénme?", phonetic: "Nee ping-shir shee-hwan zwaw shen-muh?", english: "What do you usually like doing?", malay: "Biasanya kau suka buat apa?", vibe: "Chill", tip: "Friendly way to learn about hobbies, music, food, or sports." },
-<<<<<<< HEAD
           { id: "c1_6", hanzi: "哈哈，真的假的？", pinyin: "Hāhā, zhēnde jiǎde?", phonetic: "Ha-ha, jen-duh jia-duh?", english: "Haha, for real or not?", malay: "Haha, betul ke main-main ni?", vibe: "Chill", tip: "Playful reaction during light bantering with teammates." },
           { id: "c1_7", hanzi: "最近有什么好看的戏？", pinyin: "Zuìjìn yǒu shénme hǎokàn de xì?", phonetic: "Zway-jin yo shen-muh hao-kan duh shee?", english: "Any good movies or shows lately?", malay: "Lately ada cerita atau movie best tak?", vibe: "Chill", tip: "Natural Malaysian Mandarin ('xì' = show/movie) during break chat." },
           { id: "c1_8", hanzi: "你要不要一起去打包？", pinyin: "Nǐ yào bú yào yìqǐ qù dǎbāo?", phonetic: "Nee yao boo yao ee-chee chyoo da-bao?", english: "Want to go grab takeaway together?", malay: "Nak pergi tapau makan sekali tak?", vibe: "Break Time", tip: "Very common local term ('dǎbāo' = tapau/takeaway) at lunch or tea time." },
@@ -2475,9 +2321,6 @@
           { id: "c1_10", hanzi: "晚上有空一起打游戏吗？", pinyin: "Wǎnshang yǒu kòng yìqǐ dǎ yóuxì ma?", phonetic: "Wan-shang yo kong ee-chee da yo-shee ma?", english: "Free tonight to play games together?", malay: "Malam ni free tak nak main game sekali?", vibe: "Weekend", tip: "Friendly invite for gaming buddies after work hours." },
           { id: "c1_11", hanzi: "周末好好休息一下", pinyin: "Zhōumò hǎohao xiūxi yíxià", phonetic: "Joh-moh hao-hao shyoh-shee ee-shia", english: "Get some good rest this weekend", malay: "Hujung minggu ni rehat puas-puas", vibe: "Weekend", tip: "Warm Friday sign-off to wish colleagues a relaxing weekend." },
           { id: "c1_12", hanzi: "我也这么觉得！", pinyin: "Wǒ yě zhème juéde!", phonetic: "Woh yeh juh-muh jyweh-duh!", english: "I think so too! / Totally agree!", malay: "Aku pun rasa macam tu!", vibe: "Chill", tip: "Easy way to agree enthusiastically in any casual conversation." }
-=======
-          { id: "c1_6", hanzi: "哈哈，真的假的？", pinyin: "Hāhā, zhēnde jiǎde?", phonetic: "Ha-ha, jen-duh jia-duh?", english: "Haha, for real or not?", malay: "Haha, betul ke main-main ni?", vibe: "Chill", tip: "Playful reaction during light bantering with teammates." }
->>>>>>> d4404dd9fed40e34c328e77ff2e063b3ba7833e6
         ]
       }
     ];
@@ -2674,7 +2517,6 @@
       }
     }
 
-<<<<<<< HEAD
     const KINETIC_FLOATING_WORDS = [
       { zh: "Nǐ hǎo ma? (你好吗)", tr: "How are you? • Apa khabar?", top: "4%", left: "4%", rot: "-3deg", delay: "60ms", cls: "amber", mobile: true },
       { zh: "Zǎoshang hǎo (早上好)", tr: "Good morning • Selamat pagi", top: "6%", right: "5%", rot: "3deg", delay: "160ms", cls: "", mobile: true },
@@ -2756,19 +2598,13 @@
       }, 340);
     }
 
-=======
->>>>>>> d4404dd9fed40e34c328e77ff2e063b3ba7833e6
     function enterMainApp() {
       playUiSfx('swoosh');
       stopAllAudio();
       stopMicIfActive();
-<<<<<<< HEAD
       triggerKineticSplash(() => {
         applyIntroVisibility(false);
       });
-=======
-      applyIntroVisibility(false);
->>>>>>> d4404dd9fed40e34c328e77ff2e063b3ba7833e6
     }
 
     function enterChillChatDirect() {
@@ -2779,19 +2615,12 @@
       isShuffled = false;
       clearSearch(false);
       saveState();
-<<<<<<< HEAD
       triggerKineticSplash(() => {
         applyIntroVisibility(false);
         switchTab("learn", document.querySelector('.nav-tab[data-tab="learn"]'));
         renderModuleGrid();
         renderCards();
       });
-=======
-      applyIntroVisibility(false);
-      switchTab("learn", document.querySelector('.nav-tab[data-tab="learn"]'));
-      renderModuleGrid();
-      renderCards();
->>>>>>> d4404dd9fed40e34c328e77ff2e063b3ba7833e6
     }
 
     function openIntroScreen() {
@@ -2924,7 +2753,6 @@
       document.querySelectorAll(".phrase-card").forEach(c => c.classList.remove("speaking"));
       if (cardId) {
         const cardEl = document.getElementById("card-" + cardId);
-<<<<<<< HEAD
         if (cardEl) {
           cardEl.classList.add("speaking");
           const langLabel = cardEl.querySelector(".active-lang-pill");
@@ -2932,9 +2760,6 @@
             langLabel.textContent = lang.startsWith("zh") ? "ZH" : (lang.startsWith("ms") || lang.startsWith("id") ? "BM" : "EN");
           }
         }
-=======
-        if (cardEl) cardEl.classList.add("speaking");
->>>>>>> d4404dd9fed40e34c328e77ff2e063b3ba7833e6
       }
 
       let finished = false;
@@ -3247,12 +3072,8 @@
                 <div class="hanzi-text ${state.showHanzi ? "" : "hanzi-hidden"}">${escapeHtml(p.hanzi)}</div>
               </div>
               <div class="card-top-actions">
-<<<<<<< HEAD
                 <span class="sound-wave-badge" aria-hidden="true"><span class="active-lang-pill">ZH</span><i></i><i></i><i></i></span>
                 <button class="icon-mini-btn" data-action="copy" data-id="${escapeHtml(p.id)}" title="Copy Pinyin &amp; meaning">${ICONS.copy}</button>
-=======
-                <span class="sound-wave-badge" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
->>>>>>> d4404dd9fed40e34c328e77ff2e063b3ba7833e6
                 ${isCustom ? `
                   <button class="icon-mini-btn" data-action="edit" data-id="${escapeHtml(p.id)}" title="Edit phrase">${ICONS.edit}</button>
                   <button class="icon-mini-btn del" data-action="delete" data-id="${escapeHtml(p.id)}" title="Delete phrase">${ICONS.trash}</button>
@@ -3336,11 +3157,8 @@
         speakBilingual(p.hanzi, bm, lang, p.id);
       } else if (action === "mic") {
         startMicPractice(p.id, p.hanzi, p.pinyin);
-<<<<<<< HEAD
       } else if (action === "copy") {
         copyPhraseToClipboard(p, btn);
-=======
->>>>>>> d4404dd9fed40e34c328e77ff2e063b3ba7833e6
       } else if (action === "master") {
         toggleMastered(p.id);
       } else if (action === "edit") {
@@ -3418,7 +3236,6 @@
       showToast(`Daily goal updated to ${state.dailyGoal} actions.`);
     }
 
-<<<<<<< HEAD
     function copyPhraseToClipboard(p, btnEl) {
       const textToCopy = `${p.pinyin} (${p.hanzi}) — ${p.english}${p.malay ? " / " + p.malay : ""}`;
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -3443,8 +3260,6 @@
       }
     }
 
-=======
->>>>>>> d4404dd9fed40e34c328e77ff2e063b3ba7833e6
     function toggleMastered(id) {
       if (state.masteredIds.includes(id)) {
         state.masteredIds = state.masteredIds.filter(x => x !== id);
@@ -3693,186 +3508,6 @@
       return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     }
 
-<<<<<<< HEAD
-    
-    // === PWA INSTALL SUPPORT (CHROME & SAFARI) ===
-    let deferredInstallPrompt = null;
-
-    function setupPwaAssets() {
-      // Generate crisp SVG app icon (512x512)
-      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-        <rect width="512" height="512" rx="112" fill="#f15a24"/>
-        <rect x="28" y="28" width="456" height="456" rx="92" fill="none" stroke="#232830" stroke-width="16"/>
-        <rect x="108" y="96" width="296" height="84" rx="24" fill="#f4b41a" stroke="#232830" stroke-width="12"/>
-        <text x="256" y="152" font-family="sans-serif" font-size="44" font-weight="900" fill="#1e242b" text-anchor="middle">KouyuZan</text>
-        <text x="256" y="330" font-family="sans-serif" font-size="136" font-weight="900" fill="#ffffff" text-anchor="middle">口语赞</text>
-      </svg>`;
-
-      // Convert SVG to PNG data URL via Canvas so Safari iOS & Chrome accept it cleanly as home screen icon
-      const img = new Image();
-      const svgDataUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgIcon);
-      img.onload = () => {
-        try {
-          const canvas = document.createElement("canvas");
-          canvas.width = 512;
-          canvas.height = 512;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, 512, 512);
-          const pngDataUrl = canvas.toDataURL("image/png");
-
-          const appleLink = document.getElementById("appleTouchIcon");
-          if (appleLink) appleLink.href = pngDataUrl;
-
-          const startUrl = window.location.protocol.startsWith("http") ? window.location.href : "./kouyuzan.html";
-          const manifestObj = {
-            name: "KouyuZan — Spoken Mandarin & Chill Chat",
-            short_name: "KouyuZan",
-            description: "Spoken Mandarin with female voices, English & Malay audio meanings, tone guides & mic check.",
-            start_url: startUrl,
-            display: "standalone",
-            background_color: "#f6efe4",
-            theme_color: "#f15a24",
-            icons: [
-              { src: pngDataUrl, sizes: "192x192", type: "image/png", purpose: "any maskable" },
-              { src: pngDataUrl, sizes: "512x512", type: "image/png", purpose: "any maskable" }
-            ]
-          };
-          const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
-          const manifestUrl = URL.createObjectURL(manifestBlob);
-          const manifestLink = document.getElementById("appManifestLink");
-          if (manifestLink) manifestLink.href = manifestUrl;
-        } catch (e) {}
-      };
-      img.src = svgDataUrl;
-
-      // Register lightweight inline Service Worker when served over http/https (required by Chrome for native install prompt)
-      if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
-        const swCode = `
-          const CACHE_NAME = 'kouyuzan-cache-v1';
-          self.addEventListener('install', (e) => {
-            self.skipWaiting();
-          });
-          self.addEventListener('activate', (e) => {
-            e.waitUntil(clients.claim());
-          });
-          self.addEventListener('fetch', (e) => {
-            if (e.request.method !== 'GET') return;
-            e.respondWith(
-              fetch(e.request).then(res => {
-                const clone = res.clone();
-                caches.open(CACHE_NAME).then(cache => cache.put(e.request, clone));
-                return res;
-              }).catch(() => caches.match(e.request))
-            );
-          });
-        `;
-        const swBlob = new Blob([swCode], { type: "application/javascript" });
-        const swUrl = URL.createObjectURL(swBlob);
-        navigator.serviceWorker.register(swUrl).catch(() => {});
-      }
-    }
-
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-      const btn = document.getElementById("installAppBtn");
-      if (btn) {
-        btn.innerHTML = `<svg class="svg-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg> Install App`;
-      }
-    });
-
-    window.addEventListener("appinstalled", () => {
-      deferredInstallPrompt = null;
-      closeInstallModal();
-      playUiSfx("chime");
-      showToast("KouyuZan installed successfully!");
-    });
-
-    function triggerNativeInstallPrompt() {
-      if (!deferredInstallPrompt) return;
-      deferredInstallPrompt.prompt();
-      deferredInstallPrompt.userChoice.then(() => {
-        deferredInstallPrompt = null;
-        closeInstallModal();
-      });
-    }
-
-    function handleInstallClick() {
-      playUiSfx("pop");
-      if (deferredInstallPrompt) {
-        triggerNativeInstallPrompt();
-        return;
-      }
-
-      const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
-      const modal = document.getElementById("installModal");
-      const body = document.getElementById("installModalBody");
-      const directRow = document.getElementById("installDirectActionRow");
-      directRow.style.display = "none";
-
-      if (isStandalone) {
-        body.innerHTML = `<div class="install-note-banner"><strong>Already Installed!</strong> You are currently running KouyuZan as an installed standalone app.</div>`;
-        modal.classList.add("active");
-        return;
-      }
-
-      const ua = navigator.userAgent;
-      const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-      const isSafari = /^((?!chrome|android).)*safari/i.test(ua);
-      const isLocalFile = window.location.protocol === "file:";
-
-      let stepsHtml = "";
-      if (isIOS || isSafari) {
-        stepsHtml = `
-          <div class="install-steps-box">
-            <div class="install-step-item">
-              <span class="step-num-badge">1</span>
-              <div>In <strong>Safari</strong>, tap the <strong>Share</strong> icon (square with upward arrow) in the toolbar, or click <strong>File → Add to Dock</strong> on Mac Safari.</div>
-            </div>
-            <div class="install-step-item">
-              <span class="step-num-badge">2</span>
-              <div>Scroll down and tap <strong>Add to Home Screen</strong>.</div>
-            </div>
-            <div class="install-step-item">
-              <span class="step-num-badge">3</span>
-              <div>Tap <strong>Add</strong> at the top right—KouyuZan will appear on your home screen with its custom icon.</div>
-            </div>
-          </div>
-        `;
-      } else {
-        stepsHtml = `
-          <div class="install-steps-box">
-            <div class="install-step-item">
-              <span class="step-num-badge">1</span>
-              <div>In <strong>Chrome / Edge</strong>, click the <strong>Install icon</strong> in the right side of the address bar, or open the <strong>⋮ Menu</strong> at the top right.</div>
-            </div>
-            <div class="install-step-item">
-              <span class="step-num-badge">2</span>
-              <div>Select <strong>Install KouyuZan</strong> (or <strong>Cast, save, and share → Install page as app</strong> / <strong>Add to Home screen</strong> on Android).</div>
-            </div>
-            <div class="install-step-item">
-              <span class="step-num-badge">3</span>
-              <div>Confirm <strong>Install</strong> to launch KouyuZan in its own standalone app window.</div>
-            </div>
-          </div>
-        `;
-      }
-
-      const localNotice = isLocalFile
-        ? `<div class="install-note-banner"><strong>Tip for Local File (<code>file://</code>):</strong> Chrome &amp; Safari only show the automatic 1-click install prompt when opened via <code>http://localhost</code> or an HTTPS link (e.g. VS Code Live Server, GitHub Pages, or Netlify). On a local file, use Chrome's <strong>⋮ → Cast, save, and share → Create shortcut (Open as window)</strong>.</div>`
-        : "";
-
-      body.innerHTML = stepsHtml + localNotice;
-      modal.classList.add("active");
-    }
-
-    function closeInstallModal() {
-      const modal = document.getElementById("installModal");
-      if (modal) modal.classList.remove("active");
-    }
-
-=======
->>>>>>> d4404dd9fed40e34c328e77ff2e063b3ba7833e6
     // Initialize App
     loadState();
     initVoices();
@@ -3880,10 +3515,6 @@
     renderCards();
     updateStatsUI();
     runIntroTypewriter();
-<<<<<<< HEAD
-    setupPwaAssets();
-=======
->>>>>>> d4404dd9fed40e34c328e77ff2e063b3ba7833e6
   </script>
 </body>
 </html>
